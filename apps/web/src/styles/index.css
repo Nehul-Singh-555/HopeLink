@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Global base styles.
+
+  `color-scheme: dark` on the root is what makes native scrollbars, form
+  controls and the selection highlight match the surface rather than
+  flashing a white bar during scroll momentum on macOS.
+*/
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --mesh-surface: theme('colors.base.850');
+    --mesh-ink: theme('colors.ink.primary');
+    --mesh-hairline: rgba(244, 241, 232, 0.09);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    background: theme('colors.base.950');
+  }
+
+  body {
+    @apply bg-base-950 text-ink-primary font-sans antialiased;
+    scrollbar-gutter: stable;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* The app is a single dark canvas. A faint field behind the content keeps
+     long scrolls from reading as a flat black rectangle without adding an
+     image or another network request. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 50% -10%, rgba(92, 225, 223, 0.07), transparent 70%),
+      radial-gradient(45% 40% at 90% 40%, rgba(255, 92, 53, 0.035), transparent 75%);
+  }
+
+  ::selection {
+    background: rgba(92, 225, 223, 0.26);
+    color: theme('colors.ink.primary');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.network.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: theme('colors.base.900');
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.base.600');
+    border-radius: 999px;
+    border: 2px solid theme('colors.base.900');
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.base.500');
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-8xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-space {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-base-600 bg-base-850;
+  }
+
+  .surface-raised {
+    @apply rounded-2xl border border-base-600 bg-base-800 shadow-lift;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-widest text-ink-tertiary;
+  }
+
+  .prose-measure {
+    @apply max-w-[62ch] text-ink-secondary leading-relaxed;
+  }
+
+  .display-balance {
+    text-wrap: balance;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A translucent, blurred bar used by the header. Kept deliberately weak:
+     the page should still read as a dark room, not as stacked glass cards. */
+  .chrome-blur {
+    background: color-mix(in srgb, theme('colors.base.950') 76%, transparent);
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .hairline {
+    @apply border-base-600;
+  }
+
+  .grid-field {
+    background-image:
+      linear-gradient(to right, rgba(244, 241, 232, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 241, 232, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .film-grain {
+    position: relative;
+  }
+
+  .film-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .scene-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(244, 241, 232, 0.12) 15%,
+      rgba(244, 241, 232, 0.12) 85%,
+      transparent
+    );
+  }
+
+  .kbd {
+    @apply inline-flex min-h-[22px] items-center rounded border border-base-600 px-1.5 font-mono text-[10px] text-ink-secondary;
+  }
+
+  /*
+    A tap target for the small text links in the footer and in prose.
+
+    A 13px link is about 20px tall, which is below the 24px minimum a thumb
+    can reliably hit. The rule is scoped to coarse pointers so a mouse user
+    sees the link exactly as it was designed, and it is scoped to these
+    classes so it never overrides the deliberate height of a real button.
+  */
+  .tap-target {
+    @apply inline-flex min-h-[24px] items-center;
+  }
+
+  /*
+    Replay Lab: a soft halo behind the node of the current event. It pulses
+    opacity only, never size or position, so it cannot be mistaken for a
+    measurement or make the layout move. The global reduced-motion rule in the
+    base layer freezes it.
+  */
+  .lab-halo {
+    animation: lab-halo 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes lab-halo {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@layer utilities {
+  .gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 58%, transparent 100%);
+  }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 62%, transparent 100%);
+  }
+
+  .text-shadow-deep {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
