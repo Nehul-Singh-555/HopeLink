@@ -136,7 +136,7 @@ sequenceDiagram
     Note over C: Verify origin signature
     C-->>B: Application-level ACK
     B-->>A: Forward ACK back to sender
-    Note over A,C: Directed messages use HPKE E2EE; public broadcasts stay clear
+    Note over A,C: Directed messages use HPKE E2EE — public broadcasts stay clear
 ```
 
 ### Four Core Forwarding Rules
