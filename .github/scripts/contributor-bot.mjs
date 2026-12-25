@@ -3,8 +3,8 @@ import { createGitHubClient } from './lib/github-client.mjs';
 import { CONTRIBUTOR_INTEREST_MARKER_PREFIX as MARKER } from './lib/markers.mjs';
 
 const LIMIT = 2;
-const HELP_URL = 'https://github.com/hopelink/hopelink/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
-const GUIDE_URL = 'https://github.com/hopelink/hopelink/blob/main/CONTRIBUTING.md';
+const HELP_URL = 'https://github.com/Nehul-Singh-555/HopeLink/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
+const GUIDE_URL = 'https://github.com/Nehul-Singh-555/HopeLink/blob/main/CONTRIBUTING.md';
 const INTEREST_PATTERNS = [
   /\b(?:i(?:'d| would)?|we(?:'d| would)?|would|'d)?(?:\s+(?:really|also|just))*\s*(?:like|love|want) to (?:work on|contribute(?: to)?|help(?: (?:with|on))?|take(?: on)?|handle|fix|resolve|implement|improve|be assigned)\b/i,
   /\b(?:i(?:'m| am)|we(?:'re| are)) (?:very |really )?interested in (?:working on|contributing(?: to)?|helping(?: (?:with|on))?|taking(?: on)?|this|the)\b/i,

@@ -6,9 +6,9 @@ function fixture(overrides = {}, apiOptions = {}) {
   const pull = {
     number: 90, state: 'open', draft: false, body: 'Closes #42',
     user: { login: 'alice', type: 'User' }, author_association: 'CONTRIBUTOR',
-    base: { repo: { full_name: 'hopelink/hopelink' } }, labels: [], ...overrides,
+    base: { repo: { full_name: 'Nehul-Singh-555/HopeLink' } }, labels: [], ...overrides,
   };
-  const issues = new Map([[42, { number: 42, repository: { full_name: 'hopelink/hopelink' }, assignees: [] }], [43, { number: 43, repository: { full_name: 'hopelink/hopelink' }, assignees: [] }], [999, { number: 999, repository: { full_name: 'Other/repo' }, assignees: [] }]]);
+  const issues = new Map([[42, { number: 42, repository: { full_name: 'Nehul-Singh-555/HopeLink' }, assignees: [] }], [43, { number: 43, repository: { full_name: 'Nehul-Singh-555/HopeLink' }, assignees: [] }], [999, { number: 999, repository: { full_name: 'Other/repo' }, assignees: [] }]]);
   const comments = [];
   const calls = [];
   let nextId = 1;
@@ -32,7 +32,7 @@ function fixture(overrides = {}, apiOptions = {}) {
   return { pull, issues, comments, calls, api };
 }
 
-const opts = { repository: 'hopelink/hopelink' };
+const opts = { repository: 'Nehul-Singh-555/HopeLink' };
 
 test('extracts intentional same-repository issue references, excluding code and external refs', () => {
   assert.deepEqual(extractIssueNumbers('Closes #42; Fixes #43; Related issue: #42; Issue #44\n`Closes #45`\n```md\nFixes #46\n```\nFixes other/repo#47'), [42, 43, 44]);

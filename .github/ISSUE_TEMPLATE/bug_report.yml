@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/hopelink/hopelink/blob/main/SECURITY.md).
+        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/Nehul-Singh-555/HopeLink/blob/main/SECURITY.md).
 
         Say plainly whether you reproduced this, read it from source, or inferred it. The project treats those as different evidence levels.
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { formatReleaseSize, parseLatestAndroidRelease } from './releases';
 
-const BASE = 'https://github.com/hopelink/hopelink/releases';
+const BASE = 'https://github.com/Nehul-Singh-555/HopeLink/releases';
 
 function release(overrides: Record<string, unknown> = {}) {
   return {

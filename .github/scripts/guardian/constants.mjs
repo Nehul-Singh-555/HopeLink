@@ -34,7 +34,7 @@ export const CHECK_RUN_EXTERNAL_ID_PREFIX = 'hopelink-guardian:';
 export const DEFAULT_STALE_DAYS = 30;
 export const DEFAULT_NO_CHECKS_GRACE_MINUTES = 15;
 export const DEFAULT_AI_REVIEW_LOGIN = 'coderabbitai[bot]';
-export const DEFAULT_MAINTAINER = 'hopelink-maintainer';
+export const DEFAULT_MAINTAINER = 'Nehul-Singh-555';
 
 export const MAX_FINDINGS = 40;
 export const MAX_DISMISSALS = 50;

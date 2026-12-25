@@ -3,7 +3,7 @@
     {
       "name": "pr-comment-write-403-with-issues-write",
       "method": "POST",
-      "path": "/repos/hopelink/hopelink/issues/58/comments",
+      "path": "/repos/Nehul-Singh-555/HopeLink/issues/58/comments",
       "status": 403,
       "headers": {
         "x-github-request-id": "A1B2:PR58",
@@ -18,7 +18,7 @@
     {
       "name": "pr-label-write-403-with-issues-write",
       "method": "POST",
-      "path": "/repos/hopelink/hopelink/issues/60/labels",
+      "path": "/repos/Nehul-Singh-555/HopeLink/issues/60/labels",
       "status": 403,
       "headers": {
         "x-github-request-id": "C3D4:PR60",
@@ -33,7 +33,7 @@
     {
       "name": "pr-label-write-secondary-rate-limit",
       "method": "POST",
-      "path": "/repos/hopelink/hopelink/issues/61/labels",
+      "path": "/repos/Nehul-Singh-555/HopeLink/issues/61/labels",
       "status": 403,
       "headers": {
         "x-ratelimit-remaining": "0",
@@ -47,7 +47,7 @@
     {
       "name": "missing-token",
       "method": "GET",
-      "path": "/repos/hopelink/hopelink/pulls/58",
+      "path": "/repos/Nehul-Singh-555/HopeLink/pulls/58",
       "status": 401,
       "body": {
         "message": "Requires authentication"

@@ -49,7 +49,7 @@ test('lifecycle: assignment, review, failure, recovery, and notification dedupe'
   assert.equal(assigned.results[0].state, STATES.READY_FOR_MAINTAINER_REVIEW);
   assert.equal(summaryComments(api).length, 1);
   assert.equal(notificationComments(api).length, 1);
-  assert.match(notificationComments(api)[0].body, /@hopelink-maintainer/);
+  assert.match(notificationComments(api)[0].body, /@Nehul-Singh-555/);
   assert.match(notificationComments(api)[0].body, /first maintainer review/);
   assert.match(notificationComments(api)[0].body, /none yet/);
 
@@ -285,9 +285,9 @@ test('dry-run writes nothing, including summaries, check runs, and notifications
 });
 
 test('the default notification recipient is the repository maintainer', () => {
-  assert.deepEqual(loadConfig({}).maintainers, ['hopelink-maintainer']);
+  assert.deepEqual(loadConfig({}).maintainers, ['Nehul-Singh-555']);
   assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: 'maintainer, helper' }).maintainers, ['maintainer', 'helper']);
-  assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: ' , ' }).maintainers, ['hopelink-maintainer']);
+  assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: ' , ' }).maintainers, ['Nehul-Singh-555']);
   assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: 'maintainer, maintainer' }).maintainers, ['maintainer']);
 });
 
@@ -314,7 +314,7 @@ test('an approval of an earlier commit is not reported as current-head approval'
 
 test('maintainer-authored and bot-authored ready pull requests do not notify a maintainer', async () => {
   for (const pull of [
-    makePull({ author_association: 'OWNER', user: { login: 'hopelink-maintainer', type: 'User' } }),
+    makePull({ author_association: 'OWNER', user: { login: 'Nehul-Singh-555', type: 'User' } }),
     makePull({ author_association: 'NONE', user: { login: 'dependabot[bot]', type: 'Bot' } }),
   ]) {
     const api = createApi({
@@ -349,7 +349,7 @@ test('the first ready evaluation notifies the default maintainer even with no ap
   });
   assert.equal(result.results[0].state, STATES.READY_FOR_MAINTAINER_REVIEW);
   assert.equal(notificationComments(api).length, 1);
-  assert.match(notificationComments(api)[0].body, /@hopelink-maintainer/);
+  assert.match(notificationComments(api)[0].body, /@Nehul-Singh-555/);
   assert.match(notificationComments(api)[0].body, /none yet/);
   assert.match(notificationComments(api)[0].body, /did not approve or merge/);
 });

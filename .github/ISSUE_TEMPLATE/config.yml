@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/hopelink/hopelink/blob/main/SECURITY.md
+    url: https://github.com/Nehul-Singh-555/HopeLink/blob/main/SECURITY.md
     about: Report privately. Do not open a public issue with exploit details.
   - name: Contribution guide
-    url: https://github.com/hopelink/hopelink/blob/main/CONTRIBUTING.md
+    url: https://github.com/Nehul-Singh-555/HopeLink/blob/main/CONTRIBUTING.md
     about: Setup, test commands, evidence expectations, and pull request guidance.

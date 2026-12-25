@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-export const REPOSITORY = 'hopelink/hopelink';
+export const REPOSITORY = 'Nehul-Singh-555/HopeLink';
 export const BOT_LOGIN = 'github-actions[bot]';
 export const NOW = Date.parse('2026-10-22T12:00:00Z');
 
@@ -330,7 +330,7 @@ export function baseConfig(overrides = {}) {
     aiReviewLogin: 'coderabbitai[bot]',
     staleDays: 30,
     noChecksGraceMinutes: 15,
-    maintainers: ['hopelink-maintainer'],
+    maintainers: ['Nehul-Singh-555'],
     botLogin: BOT_LOGIN,
     checkRun: true,
     maxPullsPerRun: 25,
