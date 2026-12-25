@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 
 const url =
   process.argv[2] ??
-  `${process.env.RESQNET_BASE_URL ?? 'http://localhost:4173'}/`;
+  `${process.env.HOPELINK_BASE_URL ?? 'http://localhost:4173'}/`;
 const reduced = process.argv.includes('--reduced');
 
 const browser = await chromium.launch({

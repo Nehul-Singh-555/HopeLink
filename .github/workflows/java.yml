@@ -39,11 +39,11 @@ jobs:
         # classpath, because it forks the CLI itself.
         run: |
           java -cp packages/mesh-simulator/target/classes:packages/mesh-core/target/classes \
-            dev.resqnet.mesh.simulator.SimulatorCli \
+            dev.hopelink.mesh.simulator.SimulatorCli \
             --topology mesh --nodes 12 --messages 30 --seed 42 --rounds 40 --quiet \
             --out target/determinism-a.json
           java -cp packages/mesh-simulator/target/classes:packages/mesh-core/target/classes \
-            dev.resqnet.mesh.simulator.SimulatorCli \
+            dev.hopelink.mesh.simulator.SimulatorCli \
             --topology mesh --nodes 12 --messages 30 --seed 42 --rounds 40 --quiet \
             --out target/determinism-b.json
           python3 scripts/compare_reports.py \
@@ -88,7 +88,7 @@ jobs:
         run: |
           mkdir -p target
           java -Xmx2g -cp packages/mesh-simulator/target/classes:packages/mesh-core/target/classes \
-            dev.resqnet.mesh.simulator.benchmark.BenchmarkSuite \
+            dev.hopelink.mesh.simulator.benchmark.BenchmarkSuite \
             --seed 42 --quick --json target/benchmark.json \
             > target/benchmark.md
 

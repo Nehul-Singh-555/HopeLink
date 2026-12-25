@@ -1,4 +1,4 @@
-# Installation — ResQNet v0.1.0-alpha
+# Installation — HopeLink v0.1.0-alpha
 
 **Experimental developer preview.** No Android binary is published in this
 release because physical-device networking has never been tested.
@@ -7,9 +7,9 @@ release because physical-device networking has never been tested.
 
 | File | Purpose |
 |---|---|
-| `resqnet-simulator-v0.1.0-alpha.jar` | Self-contained simulator and demonstration. No external services. |
-| `resqnet-backend-v0.1.0-alpha.jar` | Spring Boot coordination gateway. Requires PostgreSQL. |
-| `resqnet-web-v0.1.0-alpha.zip` | Production static assets for the command centre. |
+| `hopelink-simulator-v0.1.0-alpha.jar` | Self-contained simulator and demonstration. No external services. |
+| `hopelink-backend-v0.1.0-alpha.jar` | Spring Boot coordination gateway. Requires PostgreSQL. |
+| `hopelink-web-v0.1.0-alpha.zip` | Production static assets for the command centre. |
 | `SHA256SUMS` | SHA-256 digest of every other file here. |
 | `RELEASE_NOTES.md` | What this release contains and its limitations. |
 | `INSTALLATION.md` | This file. |
@@ -47,16 +47,16 @@ No configuration, no database, no network.
 
 ```sh
 # The seven-stage demonstration
-java -cp resqnet-simulator-v0.1.0-alpha.jar \
-  dev.resqnet.mesh.simulator.demo.DemoScenario
+java -cp hopelink-simulator-v0.1.0-alpha.jar \
+  dev.hopelink.mesh.simulator.demo.DemoScenario
 
 # A seeded mesh
-java -jar resqnet-simulator-v0.1.0-alpha.jar \
+java -jar hopelink-simulator-v0.1.0-alpha.jar \
   --topology mesh --nodes 12 --messages 40 --seed 7 --rounds 60
 
 # The benchmark sweep that produced docs/benchmarks/results.md
-java -cp resqnet-simulator-v0.1.0-alpha.jar \
-  dev.resqnet.mesh.simulator.benchmark.BenchmarkSuite --seed 42
+java -cp hopelink-simulator-v0.1.0-alpha.jar \
+  dev.hopelink.mesh.simulator.benchmark.BenchmarkSuite --seed 42
 ```
 
 `--seed` makes a run byte-for-byte reproducible. The same seed and topology
@@ -69,9 +69,9 @@ always produce the same delivery, latency, and duplicate counts.
 ### Database
 
 ```sh
-createdb resqnet
-psql -c "CREATE USER resqnet WITH PASSWORD 'choose-a-real-password';"
-psql -c "GRANT ALL ON DATABASE resqnet TO resqnet;"
+createdb hopelink
+psql -c "CREATE USER hopelink WITH PASSWORD 'choose-a-real-password';"
+psql -c "GRANT ALL ON DATABASE hopelink TO hopelink;"
 ```
 
 Flyway creates the schema on first start from
@@ -88,10 +88,10 @@ cannot look like a working one.
 Every value has a default. The two security secrets have deliberately **no**
 default, and they fail in opposite directions:
 
-- **`RESQNET_JWT_SECRET` fails closed.** Without it the process refuses to start
+- **`HOPELINK_JWT_SECRET` fails closed.** Without it the process refuses to start
   (outside the `dev` profile), because responder sessions would otherwise be
   signed with a fixed, publicly known key.
-- **`RESQNET_GATEWAY_TOKEN` fails safe.** The process starts normally, but an
+- **`HOPELINK_GATEWAY_TOKEN` fails safe.** The process starts normally, but an
   unset token matches nothing, so every device sync is refused with 401. No
   device can report until you set it. Verified: with no token configured, a
   request with no `Authorization` header, an empty bearer, and a guessed bearer
@@ -99,34 +99,34 @@ default, and they fail in opposite directions:
 
 | Variable | Default | Notes |
 |---|---|---|
-| `RESQNET_DB_URL` | `jdbc:postgresql://localhost:5432/resqnet` | JDBC URL. |
-| `RESQNET_DB_USER` | `resqnet` | |
-| `RESQNET_DB_PASSWORD` | `resqnet` | **Change this.** It is a development convenience. |
-| `RESQNET_JWT_SECRET` | *(empty)* | **Required.** Startup *fails* without it, unless the `dev` profile is active. |
-| `RESQNET_GATEWAY_TOKEN` | *(empty)* | Not required to start. Without it **every** device sync is refused with 401, because an unset token can never match. Devices then simply cannot report. |
-| `RESQNET_TOKEN_TTL_MINUTES` | `720` | Responder session lifetime. |
-| `RESQNET_REQUIRE_HTTPS` | `true` | Secure cookies and redirect require HTTPS. Set `false` only for local HTTP development. |
+| `HOPELINK_DB_URL` | `jdbc:postgresql://localhost:5432/hopelink` | JDBC URL. |
+| `HOPELINK_DB_USER` | `hopelink` | |
+| `HOPELINK_DB_PASSWORD` | `hopelink` | **Change this.** It is a development convenience. |
+| `HOPELINK_JWT_SECRET` | *(empty)* | **Required.** Startup *fails* without it, unless the `dev` profile is active. |
+| `HOPELINK_GATEWAY_TOKEN` | *(empty)* | Not required to start. Without it **every** device sync is refused with 401, because an unset token can never match. Devices then simply cannot report. |
+| `HOPELINK_TOKEN_TTL_MINUTES` | `720` | Responder session lifetime. |
+| `HOPELINK_REQUIRE_HTTPS` | `true` | Secure cookies and redirect require HTTPS. Set `false` only for local HTTP development. |
 | `SERVER_PORT` | `8080` | |
 | `SPRING_PROFILES_ACTIVE` | *(none)* | `dev` enables the OpenAPI schema and Swagger UI. |
 
 Generate the two mandatory secrets:
 
 ```sh
-export RESQNET_JWT_SECRET=$(openssl rand -base64 48)
-export RESQNET_GATEWAY_TOKEN=$(openssl rand -hex 24)
+export HOPELINK_JWT_SECRET=$(openssl rand -base64 48)
+export HOPELINK_GATEWAY_TOKEN=$(openssl rand -hex 24)
 ```
 
 Never commit either. Both are read from the environment; nothing in the
 repository contains a usable secret.
 
-The database password does default to `resqnet`, matching a localhost
+The database password does default to `hopelink`, matching a localhost
 development PostgreSQL. That is a convenience, not a safe default for a
 deployed system — set it explicitly.
 
 ### Start
 
 ```sh
-java -jar resqnet-backend-v0.1.0-alpha.jar
+java -jar hopelink-backend-v0.1.0-alpha.jar
 ```
 
 Verify:
@@ -151,13 +151,13 @@ So a first account has to be created deliberately. Two options:
 when the database is empty:
 
 ```sh
-java -jar resqnet-backend-v0.1.0-alpha.jar --spring.profiles.active=dev
+java -jar hopelink-backend-v0.1.0-alpha.jar --spring.profiles.active=dev
 ```
 
 | Username | Password | Role |
 |---|---|---|
-| `responder` | `resqnet-dev` | RESPONDER |
-| `admin` | `resqnet-dev` | ADMIN |
+| `responder` | `hopelink-dev` | RESPONDER |
+| `admin` | `hopelink-dev` | ADMIN |
 
 **Never deploy with this profile active.** The password is in the source, and
 the profile also publishes the OpenAPI schema and Swagger UI.
@@ -184,7 +184,7 @@ For anyone writing a client against the API, the exact working shape is:
 ```sh
 TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"username":"responder","password":"resqnet-dev"}' | jq -r .token)
+  -d '{"username":"responder","password":"hopelink-dev"}' | jq -r .token)
 
 curl -s -X POST http://localhost:8080/api/v1/incidents \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -199,11 +199,11 @@ value did not. Check the spelling if you get that error.
 
 The live event stream authenticates through the subprotocol channel, because a
 browser cannot set an `Authorization` header on a WebSocket. A client must
-negotiate `resqnet.v1` and pass the session token as a second protocol token
+negotiate `hopelink.v1` and pass the session token as a second protocol token
 prefixed `bearer.`:
 
 ```
-Sec-WebSocket-Protocol: resqnet.v1, bearer.<jwt>
+Sec-WebSocket-Protocol: hopelink.v1, bearer.<jwt>
 ```
 
 A handshake without it completes and is then closed before the client can
@@ -226,7 +226,7 @@ subscribe to anything.
 ## Web command centre
 
 ```sh
-unzip resqnet-web-v0.1.0-alpha.zip -d resqnet-web
+unzip hopelink-web-v0.1.0-alpha.zip -d hopelink-web
 ```
 
 The build talks to `/api/v1/...` and `/ws/incidents` as **same-origin relative
@@ -243,7 +243,7 @@ server {
     listen 80;
     server_name localhost;
 
-    root /srv/resqnet-web;
+    root /srv/hopelink-web;
     index index.html;
     try_files $uri $uri/ /index.html;   # client-side routing
 
@@ -266,7 +266,7 @@ server {
 The `try_files` line matters: without it, deep links such as `/incidents/42`
 return 404 on refresh.
 
-Use HTTPS in any real deployment. `RESQNET_REQUIRE_HTTPS` defaults to `true`.
+Use HTTPS in any real deployment. `HOPELINK_REQUIRE_HTTPS` defaults to `true`.
 
 ### Any static server
 
@@ -279,13 +279,12 @@ real reverse proxy.
 ## Reproducing this build from source
 
 ```sh
-git clone https://github.com/Gautam-aman/ResQNet.git
-cd ResQNet
+# clone your repository and enter the directory
 scripts/build_release_artifacts.sh --exclude-android
 ```
 
 The jars are byte-reproducible: two builds of the same commit yield identical
-digests. `resqnet-web-v0.1.0-alpha.zip` is not, because zip stores its own
+digests. `hopelink-web-v0.1.0-alpha.zip` is not, because zip stores its own
 modification timestamps.
 
 Run the tests before trusting any of it:

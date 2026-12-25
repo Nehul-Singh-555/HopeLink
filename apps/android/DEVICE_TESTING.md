@@ -120,7 +120,7 @@ because the failure modes are confusing.
 Verify on each phone, not once:
 
 ```bash
-adb shell dumpsys package dev.resqnet.android.debug | grep -A 20 "runtime permissions"
+adb shell dumpsys package dev.hopelink.android.debug | grep -A 20 "runtime permissions"
 ```
 
 All of `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`, `BLUETOOTH_ADVERTISE` and
@@ -138,7 +138,7 @@ These are checked on **every** phone:
 - **Aeroplane mode off.**
 - **Wi-Fi**: turn it off on all three for the test. `P2P_CLUSTER` does not use
   Wi-Fi, and a phone churning between bands is a confounder you do not need.
-- **Battery optimisation off** for ResQNet on all three. Android will kill a
+- **Battery optimisation off** for HopeLink on all three. Android will kill a
   foreground service that it decides is not important, and the symptom looks
   exactly like a routing failure.
 - **Data saver off** if the phone has it; it can restrict background work.
@@ -341,7 +341,7 @@ Work top to bottom; in order, this is what actually goes wrong.
    explicitly. Without Advertise, `startAdvertising` throws and nothing is
    discoverable while discovery still appears healthy.
 5. All three on the same Wi-Fi band, or all three off Wi-Fi?
-6. Battery optimisation disabled for ResQNet?
+6. Battery optimisation disabled for HopeLink?
 7. Screen on for now, retry, then test screen-off separately.
 8. Reboot one phone. Android's Nearby stack sometimes wedges after a permission
    change and a reboot is the honest fix.
@@ -364,7 +364,7 @@ Work top to bottom; in order, this is what actually goes wrong.
    verification, section 9.7.
 
 ```bash
-adb logcat -s ResQNet:V ResQNetTransport:V ResQNetMesh:V AndroidRuntime:E
+adb logcat -s HopeLink:V HopeLinkTransport:V HopeLinkMesh:V AndroidRuntime:E
 ```
 
 **Everything delivered but nothing confirmed**

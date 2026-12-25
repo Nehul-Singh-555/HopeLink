@@ -27,11 +27,11 @@ export default defineConfig(({ mode }) => ({
       // no CORS preflight. The gateway's own CORS configuration still applies
       // in production, where the two are served from different hosts.
       '/api': {
-        target: process.env.RESQNET_API_URL ?? 'http://localhost:8080',
+        target: process.env.HOPELINK_API_URL ?? 'http://localhost:8080',
         changeOrigin: true,
       },
       '/ws': {
-        target: (process.env.RESQNET_WS_URL ?? 'ws://localhost:8080').replace(/^http/, 'ws'),
+        target: (process.env.HOPELINK_WS_URL ?? 'ws://localhost:8080').replace(/^http/, 'ws'),
         ws: true,
       },
     },

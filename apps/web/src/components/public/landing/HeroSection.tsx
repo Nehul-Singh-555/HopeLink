@@ -263,7 +263,7 @@ function HeroCopy({ reduced }: { reduced: boolean }) {
             className="prose-measure mt-6 max-w-xl text-[14px] leading-relaxed text-ink-secondary sm:text-[15px]"
             style={entrance(0.34, reduced)}
           >
-            ResQNet turns nearby Android phones into a store-and-forward
+            HopeLink turns nearby Android phones into a store-and-forward
             emergency network. A signed SOS can cross a relay, change direction
             and reach a field post without a tower, a server or an account.
           </p>
@@ -298,7 +298,7 @@ function HeroCopy({ reduced }: { reduced: boolean }) {
               href={GITHUB_REPO}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="View ResQNet on GitHub"
+              aria-label="View HopeLink on GitHub"
               data-cursor="Source"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-3 text-[13px] text-ink-secondary transition-colors hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-network"
             >

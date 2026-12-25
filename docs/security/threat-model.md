@@ -1,51 +1,6 @@
 # Threat Model
 
-ResQNet is safety-adjacent software. A design flaw here does not merely leak
-data; it can misdirect a rescue. This document states what the system defends
-against, what it deliberately does not, and where the residual risk sits.
-
-Scope: the mesh protocol and routing engine (`packages/mesh-core`), the Android
-transport adapter, and the coordination gateway.
-
----
-
-## 1. Assets
-
-Ordered by how much damage their compromise would cause.
-
-| # | Asset | Why it matters |
-| --- | --- | --- |
-| A1 | Integrity of an SOS | A forged or altered rescue request sends scarce responders to the wrong place |
-| A2 | Authenticity of a device identity | Without it, any phone can claim to be a verified responder |
-| A3 | Availability of the mesh | A dead battery during a flood is a death |
-| A4 | Integrity of responder actions | An audit trail that can be rewritten is worthless |
-| A5 | Confidentiality of directed messages and location | Being located, or having a private update read, can endanger people, especially survivors |
-| A6 | Availability of the coordination backend | Affects situational awareness, not the emergency network |
-
-Directed SOS and text messages are end-to-end encrypted between the sender and
-the verified recipient (measured overhead:
-[docs/benchmarks/e2ee.md](../benchmarks/e2ee.md)). Public SOS broadcasts remain deliberately unencrypted:
-they are addressed to everyone in range and must stay usable by people who have
-not exchanged keys. The two paths are distinct message types, and the client
-never silently falls back from an encrypted send to a public one.
-
-## 2. Adversaries
-
-### D1 — Opportunistic eavesdropper within radio range
-Has a phone, no special access, can see every frame the mesh carries. Can read
-public broadcasts and all envelope metadata (origin, destination, timestamps,
-type, size), but not the plaintext of a correctly encrypted directed message. May
-capture and replay bytes.
-
-### D2 — Malicious participant
-Has joined the mesh legitimately, has been given a key, and then abuses the
-protocol: floods, replays, or forwards selectively to make a victim believe a
-message was delivered when it was not.
-
-### D3 — Impersonator
-Wants to send messages as a verified responder or as a specific pers# Threat Model
-
-ResQNet is safety-adjacent software. A design flaw here does not merely leak
+HopeLink is safety-adjacent software. A design flaw here does not merely leak
 data; it can misdirect a rescue. This document states what the system defends
 against, what it deliberately does not, and where the residual risk sits.
 
@@ -300,7 +255,7 @@ key, hoping the sender will encrypt to the attacker.*
 
 **Mitigation.** The HPKE key travels with an ECDSA proof made by the announced
 signing key over a domain-separated, length-prefixed encoding of both public
-keys (`ResQNet-EncryptionKeyBinding-v1`). The client verifies that proof before
+keys (`HopeLink-EncryptionKeyBinding-v1`). The client verifies that proof before
 storing the key. A changed HPKE key for an identity that already has one is a
 hard refusal, not a silent rotation. Protected sends require the recipient to be
 `VERIFIED`, so an unverified announcement cannot be an encryption target.
@@ -361,7 +316,7 @@ See `SECURITY.md` at the repository root.
 ## 7. Non-goals
 
 - **Not a replacement for official emergency services.** Call your local
-  emergency number. ResQNet is a prototype communications aid.
+  emergency number. HopeLink is a prototype communications aid.
 - **Not certified for any safety standard.** No IEC 61508, ISO 26262 or medical
   certification is claimed or implied.
 - **Not an anonymity system.** Traffic analysis defeats any claim in that

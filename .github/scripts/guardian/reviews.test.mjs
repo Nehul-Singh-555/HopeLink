@@ -131,7 +131,7 @@ test('an approval of commit A does not count for head commit B', async () => {
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
   });
   assert.deepEqual(result.approvedBy, []);
   assert.deepEqual(result.staleApprovedBy, ['maintainer']);
@@ -146,7 +146,7 @@ test('an approval of the current head counts', async () => {
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
   });
   assert.deepEqual(result.approvedBy, ['maintainer']);
   assert.equal(result.status, 'approved');
@@ -159,7 +159,7 @@ test('a verified repository policy may explicitly allow stale approvals', async 
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
     repositoryPolicy: { dismissStaleReviews: false },
   });
   assert.deepEqual(result.approvedBy, ['maintainer']);
@@ -175,7 +175,7 @@ test('a strict or unverified policy does not allow stale approvals', async () =>
     });
     const result = await evaluateReviews({
       api,
-      pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+      pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
       repositoryPolicy,
     });
     assert.deepEqual(result.approvedBy, [], String(repositoryPolicy));
@@ -199,7 +199,7 @@ test('an AI review of an earlier commit is stale', async () => {
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
     aiReviewEnabled: true,
     aiReviewLogin: 'coderabbitai[bot]',
   });
@@ -214,7 +214,7 @@ test('a stale human-review policy never makes stale AI review current', async ()
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
     aiReviewEnabled: true,
     aiReviewLogin: 'coderabbitai[bot]',
     repositoryPolicy: { dismissStaleReviews: false },
@@ -230,7 +230,7 @@ test('a stale change request remains a warning even when stale approvals are eff
   });
   const result = await evaluateReviews({
     api,
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
     repositoryPolicy: { dismissStaleReviews: false },
   });
   assert.deepEqual(result.changesRequestedBy, []);

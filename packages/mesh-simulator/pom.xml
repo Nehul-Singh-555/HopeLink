@@ -5,30 +5,30 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.resqnet</groupId>
-    <artifactId>resqnet-parent</artifactId>
+    <groupId>dev.hopelink</groupId>
+    <artifactId>hopelink-parent</artifactId>
     <version>0.2.0-beta</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>mesh-simulator</artifactId>
   <packaging>jar</packaging>
-  <name>ResQNet Mesh Simulator</name>
+  <name>HopeLink Mesh Simulator</name>
   <description>
-    Deterministic discrete-event simulator for the ResQNet mesh. Drives the very
-    same dev.resqnet.mesh.routing.MeshRouter used on Android over synthetic
+    Deterministic discrete-event simulator for the HopeLink mesh. Drives the very
+    same dev.hopelink.mesh.routing.MeshRouter used on Android over synthetic
     radios so routing correctness, failure recovery and delivery latency can be
     reproduced exactly from a seed.
   </description>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
-    <exec.mainClass>dev.resqnet.mesh.simulator.SimulatorCli</exec.mainClass>
+    <exec.mainClass>dev.hopelink.mesh.simulator.SimulatorCli</exec.mainClass>
   </properties>
 
   <dependencies>
     <dependency>
-      <groupId>dev.resqnet</groupId>
+      <groupId>dev.hopelink</groupId>
       <artifactId>mesh-core</artifactId>
     </dependency>
     <dependency>

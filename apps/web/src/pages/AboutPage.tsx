@@ -36,9 +36,9 @@ const PRINCIPLES = [
 
 export function AboutPage() {
   usePageMeta({
-    title: 'About — ResQNet',
+    title: 'About — HopeLink',
     description:
-      'Why ResQNet exists, the principles behind its local-first mesh, and the limits it refuses to hide. An open-source emergency messaging research prototype.',
+      'Why HopeLink exists, the principles behind its local-first mesh, and the limits it refuses to hide. An open-source emergency messaging research prototype.',
     path: '/about',
   });
 
@@ -52,7 +52,7 @@ export function AboutPage() {
             <span className="font-display font-normal italic">narrow promise.</span>
           </>
         }
-        body="ResQNet does not promise to replace emergency services. It asks a smaller, more useful question: if the infrastructure disappears, can the phones already in the crowd carry a message a little farther?"
+        body="HopeLink does not promise to replace emergency services. It asks a smaller, more useful question: if the infrastructure disappears, can the phones already in the crowd carry a message a little farther?"
         aside={
           <div className="rounded-2xl border border-base-600 bg-base-900/70 p-5">
             <p className="eyebrow">Project shape</p>
@@ -106,7 +106,7 @@ export function AboutPage() {
                 disaster, those dependencies are exactly what go missing.
               </p>
               <p>
-                ResQNet explores a local alternative: a signed message held on a
+                HopeLink explores a local alternative: a signed message held on a
                 phone, handed to another phone, then another, until it reaches a
                 field post. The radios are ordinary. The protocol is the work.
               </p>
@@ -165,17 +165,17 @@ export function AboutPage() {
               controls
               playsInline
               preload="none"
-              poster="/media/resqnet-explainer-poster.png"
+              poster="/media/hopelink-explainer-poster.png"
               aria-label="Concept animation showing a two-hop SOS relay between three phones"
             >
-              <source src="/media/resqnet-explainer.mp4" type="video/mp4" />
+              <source src="/media/hopelink-explainer.mp4" type="video/mp4" />
               Your browser cannot play this concept animation. The relay idea is
               described in text above.
             </video>
             <div className="flex flex-col gap-2 border-t border-base-600 px-4 py-3 text-[11px] text-ink-tertiary sm:flex-row sm:items-center sm:justify-between">
               <span>Amina → relay → recipient. Modelled transport, not measured radio range.</span>
               <a
-                href="/media/resqnet-explainer.mp4"
+                href="/media/hopelink-explainer.mp4"
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
               >
                 Open source file

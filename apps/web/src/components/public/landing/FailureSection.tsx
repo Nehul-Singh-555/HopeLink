@@ -46,7 +46,7 @@ export function FailureSection() {
               index="04"
               eyebrow="Resilience"
               title="Failure is a state, not a surprise."
-              body="A network that breaks silently is worse than no network at all. ResQNet makes waiting, rerouting and delivery visible, separately."
+              body="A network that breaks silently is worse than no network at all. HopeLink makes waiting, rerouting and delivery visible, separately."
             />
             <Reveal delay={0.1} className="mt-10 border-l border-network/40 pl-5">
               <p className="eyebrow">The rule</p>

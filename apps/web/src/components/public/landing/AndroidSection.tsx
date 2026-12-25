@@ -104,7 +104,7 @@ export function AndroidSection() {
                   <div className="relative flex h-full flex-col p-5">
                     <div className="flex items-center justify-between">
                       <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-secondary">
-                        ResQNet
+                        HopeLink
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-delivered">
                         <span className="h-1 w-1 rounded-full bg-delivered" aria-hidden="true" />

@@ -34,7 +34,7 @@ export function usePageMeta({
   title,
   description,
   path,
-  image = '/og-resqnet.png',
+  image = '/og-hopelink.png',
   type = 'website',
 }: PageMeta): void {
   useEffect(() => {
@@ -51,7 +51,7 @@ export function usePageMeta({
     setMeta('property', 'og:image', imageUrl);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
-    setMeta('property', 'og:site_name', 'ResQNet');
+    setMeta('property', 'og:site_name', 'HopeLink');
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);

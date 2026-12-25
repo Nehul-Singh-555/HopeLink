@@ -239,12 +239,12 @@ export function exportComparisonMarkdown(comparison: Comparison): string {
   const { left, right } = comparison;
   const lines: string[] = [];
 
-  lines.push('# ResQNet Mesh Replay Lab — comparison');
+  lines.push('# HopeLink Mesh Replay Lab — comparison');
   lines.push('');
   lines.push('> **SIMULATED — NOT REAL RADIO TELEMETRY.**');
   lines.push('>');
   lines.push(
-    '> These results come from the deterministic ResQNet Java simulator. They are not measurements of Android device performance or of physical radio range.',
+    '> These results come from the deterministic HopeLink Java simulator. They are not measurements of Android device performance or of physical radio range.',
   );
   lines.push('');
   lines.push(`Generated: ${new Date().toISOString()}`);

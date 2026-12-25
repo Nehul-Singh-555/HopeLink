@@ -180,8 +180,8 @@ export class ApiError extends Error {
   }
 }
 
-const TOKEN_KEY = 'resqnet.token';
-const IDENTITY_KEY = 'resqnet.identity';
+const TOKEN_KEY = 'hopelink.token';
+const IDENTITY_KEY = 'hopelink.identity';
 
 export const authStorage = {
   token(): string | null {

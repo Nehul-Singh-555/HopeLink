@@ -6,19 +6,48 @@
     android:background="@color/surface_base"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/listTitle"
+    <!-- Header bar matching Template.jpeg -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_l"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingStart="@dimen/space_m"
         android:paddingEnd="@dimen/space_m"
-        android:textAppearance="@style/TextAppearance.ResQNet.Display" />
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:id="@+id/listBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_back"
+            android:padding="6dp"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:id="@+id/listTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.HopeLink.Display"
+            android:textSize="24sp" />
+
+        <ImageView
+            android:id="@+id/listHeaderLogo"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/hopelink_logo" />
+    </LinearLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -31,8 +60,8 @@
                 android:clipToPadding="false"
                 android:paddingStart="@dimen/space_m"
                 android:paddingEnd="@dimen/space_m"
-                android:paddingTop="@dimen/space_m"
-                android:paddingBottom="@dimen/space_xl"
+                android:paddingTop="4dp"
+                android:paddingBottom="88dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <LinearLayout
@@ -40,27 +69,59 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:padding="@dimen/space_xl"
                 android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_circle_green_soft">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_signal_bars" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/emptyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.ResQNet.Body" />
+                    android:textAppearance="@style/TextAppearance.HopeLink.Body" />
 
                 <Button
                     android:id="@+id/emptyAction"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.HopeLink.PrimaryButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/touch_min"
+                    android:layout_height="48dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/space_m"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
                     android:text="@string/inbox_empty_action"
                     android:visibility="gone" />
             </LinearLayout>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/listFab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
+                android:contentDescription="@string/home_sos"
+                android:src="@drawable/ic_compose"
+                android:visibility="gone"
+                app:backgroundTint="@color/hopelink_green"
+                app:tint="@color/surface_base" />
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

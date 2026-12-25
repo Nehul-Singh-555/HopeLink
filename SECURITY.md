@@ -1,6 +1,6 @@
 # Security Policy
 
-ResQNet is safety-adjacent software. A security defect can misdirect a rescue,
+HopeLink is safety-adjacent software. A security defect can misdirect a rescue,
 not merely leak data. Please report vulnerabilities privately and give the
 maintainer a chance to fix them before public disclosure.
 
@@ -12,8 +12,7 @@ maintainer a chance to fix them before public disclosure.
 | `0.1.0-alpha` | No; superseded experimental preview |
 | `main` branch | Yes, for fixes and review |
 
-Only the signed release artifacts published on the
-[Releases page](https://github.com/Gautam-aman/ResQNet/releases) are supported
+Only signed release artifacts published through official channels are supported
 builds. APKs built from a fork or a local working tree are not.
 
 ## Reporting a vulnerability
@@ -21,11 +20,8 @@ builds. APKs built from a fork or a local working tree are not.
 **Do not open a public issue, pull request, or discussion containing exploit
 details.**
 
-GitHub private vulnerability reporting is not currently enabled on this
-repository. Report privately to the maintainer instead:
-
-- Contact [@Gautam-aman](https://github.com/Gautam-aman) through GitHub and ask
-  for a private channel if one is not already available.
+Report vulnerabilities privately to the repository maintainers through a private
+channel rather than filing a public issue.
 
 Include:
 
@@ -71,7 +67,7 @@ Out of scope:
 - Attacks that require a rooted device, a compromised OS, or extraction of the
   user's own keystore.
 - Vulnerabilities in third-party dependencies that are already publicly known
-  and have no ResQNet-specific impact. Report those upstream.
+  and have no HopeLink-specific impact. Report those upstream.
 - Social engineering of responders, and physical attacks on devices.
 - The documented limits of payload confidentiality: public SOS broadcasts are
   readable by anyone in range, envelope metadata is visible to relays, and the
@@ -108,7 +104,7 @@ for a maintainer before requesting review.
 
 Issues labelled `security`, `security-sensitive`, or `vulnerability` (or whose
 title clearly describes a vulnerability) are assigned by maintainers, not by the
-`/assign` bot. Pull requests that link such an issue are flagged by ResQNet
+`/assign` bot. Pull requests that link such an issue are flagged by HopeLink
 Guardian. `READY_FOR_MAINTAINER_REVIEW` does not mean security sign-off or human
 approval: it means the automated conditions are met and the pull request is
 ready for the first maintainer review. The human reviewer decides.
@@ -141,7 +137,7 @@ fingerprint. Before installing an APK outside a trusted channel, verify it:
 
 ```bash
 sha256sum -c SHA256SUMS
-apksigner verify --print-certs resqnet-v0.2.0-beta-release.apk
+apksigner verify --print-certs hopelink-v0.2.0-beta-release.apk
 ```
 
 The `v0.2.0-beta` APK is signed with certificate SHA-256:

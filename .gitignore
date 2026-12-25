@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# ResQNet monorepo ignore rules
+# HopeLink monorepo ignore rules
 # ---------------------------------------------------------------------------
 
 # ---- Secrets & local configuration ----------------------------------------
@@ -66,6 +66,7 @@ postgres-data/
 # ---- Simulated / generated artifacts --------------------------------------
 /tmp/
 /artifacts/
+/report.json
 benchmark-output/
 *.ndjson.gz
 

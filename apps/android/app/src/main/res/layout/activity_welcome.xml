@@ -1,47 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_base"
+    android:background="@drawable/bg_welcome_glow"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingStart="@dimen/space_l"
         android:paddingEnd="@dimen/space_l"
-        android:paddingTop="@dimen/space_xl"
-        android:paddingBottom="@dimen/space_xl">
+        android:paddingTop="40dp"
+        android:paddingBottom="@dimen/space_l">
+
+        <ImageView
+            android:id="@+id/welcomeLogo"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/hopelink_logo" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hope"
+                android:textColor="@color/text_primary"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Link"
+                android:textColor="@color/hopelink_green"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/welcomeEyebrow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="@string/tagline"
-            android:textAppearance="@style/TextAppearance.ResQNet.Section" />
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/welcomeHeadline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
             android:text="@string/welcome_headline"
-            android:textAppearance="@style/TextAppearance.ResQNet.Display" />
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/welcomeBody"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_m"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
             android:text="@string/welcome_body"
-            android:textAppearance="@style/TextAppearance.ResQNet.Body" />
+            android:textAppearance="@style/TextAppearance.HopeLink.Body" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
+            android:layout_marginTop="20dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
             android:padding="@dimen/space_m">
@@ -50,35 +88,39 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/welcome_permissions_title"
-                android:textAppearance="@style/TextAppearance.ResQNet.Section" />
+                android:textColor="@color/hopelink_green"
+                android:textSize="12sp"
+                android:letterSpacing="0.08"
+                android:textAllCaps="true"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/permissionNearby"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginTop="10dp"
                 android:text="@string/welcome_permission_nearby"
-                android:textAppearance="@style/TextAppearance.ResQNet.Body" />
+                android:textAppearance="@style/TextAppearance.HopeLink.Body" />
 
             <TextView
                 android:id="@+id/permissionLocation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginTop="8dp"
                 android:text="@string/welcome_permission_location"
-                android:textAppearance="@style/TextAppearance.ResQNet.Body" />
+                android:textAppearance="@style/TextAppearance.HopeLink.Body" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/welcomeEmergencyNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_l"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_status_chip_pending"
-            android:padding="@dimen/space_m"
+            android:padding="12dp"
             android:text="@string/welcome_emergency_notice"
             android:textColor="@color/text_primary"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <Space
             android:layout_width="match_parent"
@@ -87,17 +129,20 @@
 
         <Button
             android:id="@+id/welcomeContinue"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.HopeLink.PrimaryButton"
             android:layout_width="match_parent"
             android:layout_height="@dimen/touch_min"
-            android:layout_marginTop="@dimen/space_xl"
-            android:text="@string/welcome_continue" />
+            android:layout_marginTop="24dp"
+            android:text="@string/welcome_continue"
+            android:textSize="16sp" />
 
         <Button
             android:id="@+id/welcomeNotNow"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/touch_min"
-            android:text="@string/welcome_not_now" />
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/welcome_not_now"
+            android:textColor="@color/text_secondary" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

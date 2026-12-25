@@ -16,11 +16,11 @@ import {
 } from './test-helpers.mjs';
 
 function summaryComments(api) {
-  return api.state.comments.filter((comment) => comment.body.startsWith('<!-- resqnet-guardian-summary -->'));
+  return api.state.comments.filter((comment) => comment.body.startsWith('<!-- hopelink-guardian-summary -->'));
 }
 
 function notificationComments(api) {
-  return api.state.comments.filter((comment) => comment.body.startsWith('<!-- resqnet-guardian-notification:'));
+  return api.state.comments.filter((comment) => comment.body.startsWith('<!-- hopelink-guardian-notification:'));
 }
 
 test('lifecycle: assignment, review, failure, recovery, and notification dedupe', async () => {
@@ -49,7 +49,7 @@ test('lifecycle: assignment, review, failure, recovery, and notification dedupe'
   assert.equal(assigned.results[0].state, STATES.READY_FOR_MAINTAINER_REVIEW);
   assert.equal(summaryComments(api).length, 1);
   assert.equal(notificationComments(api).length, 1);
-  assert.match(notificationComments(api)[0].body, /@Gautam-aman/);
+  assert.match(notificationComments(api)[0].body, /@hopelink-maintainer/);
   assert.match(notificationComments(api)[0].body, /first maintainer review/);
   assert.match(notificationComments(api)[0].body, /none yet/);
 
@@ -65,7 +65,7 @@ test('lifecycle: assignment, review, failure, recovery, and notification dedupe'
   assert.equal(notificationComments(api).length, 1);
   assert.equal(api.calls.filter(([method]) => method === 'createPullComment').length, 2);
 
-  api.state.pull.head = { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } };
+  api.state.pull.head = { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } };
   api.state.pull.updated_at = '2026-10-22T12:01:00Z';
   const failedRun = checkRun('typecheck + test + build', { conclusion: 'failure' });
   failedRun.completed_at = '2026-10-22T12:05:00Z';
@@ -74,7 +74,7 @@ test('lifecycle: assignment, review, failure, recovery, and notification dedupe'
   assert.equal(failed.results[0].state, STATES.CHECKS_FAILED);
   assert.equal(summaryComments(api).length, 1);
 
-  api.state.pull.head = { sha: 'c'.repeat(40), repo: { full_name: 'alice/ResQNet' } };
+  api.state.pull.head = { sha: 'c'.repeat(40), repo: { full_name: 'alice/HopeLink' } };
   api.state.pull.updated_at = '2026-10-22T12:02:00Z';
   const fixedRun = checkRun('typecheck + test + build', { conclusion: 'success' });
   fixedRun.completed_at = '2026-10-22T12:10:00Z';
@@ -280,14 +280,14 @@ test('dry-run writes nothing, including summaries, check runs, and notifications
   });
   assert.equal(result.failed, 0);
   assert.equal(api.state.comments.length, 0);
-  assert.equal(api.state.checkRuns.filter((run) => run.name === 'ResQNet Guardian / readiness (advisory)').length, 0);
+  assert.equal(api.state.checkRuns.filter((run) => run.name === 'HopeLink Guardian / readiness (advisory)').length, 0);
   assert.equal(api.calls.filter(([method]) => method.startsWith('create') || method.startsWith('update')).length, 0);
 });
 
 test('the default notification recipient is the repository maintainer', () => {
-  assert.deepEqual(loadConfig({}).maintainers, ['Gautam-aman']);
+  assert.deepEqual(loadConfig({}).maintainers, ['hopelink-maintainer']);
   assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: 'maintainer, helper' }).maintainers, ['maintainer', 'helper']);
-  assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: ' , ' }).maintainers, ['Gautam-aman']);
+  assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: ' , ' }).maintainers, ['hopelink-maintainer']);
   assert.deepEqual(loadConfig({ GUARDIAN_MAINTAINERS: 'maintainer, maintainer' }).maintainers, ['maintainer']);
 });
 
@@ -314,7 +314,7 @@ test('an approval of an earlier commit is not reported as current-head approval'
 
 test('maintainer-authored and bot-authored ready pull requests do not notify a maintainer', async () => {
   for (const pull of [
-    makePull({ author_association: 'OWNER', user: { login: 'Gautam-aman', type: 'User' } }),
+    makePull({ author_association: 'OWNER', user: { login: 'hopelink-maintainer', type: 'User' } }),
     makePull({ author_association: 'NONE', user: { login: 'dependabot[bot]', type: 'Bot' } }),
   ]) {
     const api = createApi({
@@ -349,7 +349,7 @@ test('the first ready evaluation notifies the default maintainer even with no ap
   });
   assert.equal(result.results[0].state, STATES.READY_FOR_MAINTAINER_REVIEW);
   assert.equal(notificationComments(api).length, 1);
-  assert.match(notificationComments(api)[0].body, /@Gautam-aman/);
+  assert.match(notificationComments(api)[0].body, /@hopelink-maintainer/);
   assert.match(notificationComments(api)[0].body, /none yet/);
   assert.match(notificationComments(api)[0].body, /did not approve or merge/);
 });
@@ -418,12 +418,12 @@ test('a Guardian summary suppresses the older PR assignment bot comment', async 
   api.state.issues.get(42).assignees = [];
   const guardianComment = makeComment({
     id: 77,
-    body: '<!-- resqnet-guardian-summary -->\n<!-- resqnet-guardian-state:e30 -->\n## ResQNet Guardian — `AWAITING_ASSIGNMENT`',
+    body: '<!-- hopelink-guardian-summary -->\n<!-- hopelink-guardian-state:e30 -->\n## HopeLink Guardian — `AWAITING_ASSIGNMENT`',
   });
   api.state.comments.push(guardianComment);
   const pull = makePull();
   const result = await validatePull(pull, api, { repository: REPOSITORY });
   assert.equal(result.state, 'warning');
   assert.equal(api.calls.filter(([method]) => method === 'createPullComment' || method === 'createIssueComment').length, 0);
-  assert.equal(api.state.comments.filter((comment) => comment.user.login === BOT_LOGIN && comment.body.startsWith('<!-- resqnet-pr-assignment-bot -->')).length, 0);
+  assert.equal(api.state.comments.filter((comment) => comment.user.login === BOT_LOGIN && comment.body.startsWith('<!-- hopelink-pr-assignment-bot -->')).length, 0);
 });

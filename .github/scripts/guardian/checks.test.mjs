@@ -231,7 +231,7 @@ test('Guardian own advisory check is ignored by external id', async () => {
     files: WEB_FILES,
     checkRuns: [
       checkRun(WEB_CHECK),
-      checkRun('ResQNet Guardian / readiness (advisory)', { conclusion: 'action_required', externalId: 'resqnet-guardian:90' }),
+      checkRun('HopeLink Guardian / readiness (advisory)', { conclusion: 'action_required', externalId: 'hopelink-guardian:90' }),
     ],
   });
   assert.equal(result.status, 'passed');
@@ -240,7 +240,7 @@ test('Guardian own advisory check is ignored by external id', async () => {
 
 test('a check that merely reuses Guardian name is optional and visible, not silently ignored', async () => {
   const { result } = await run({
-    checkRuns: [checkRun('ResQNet Guardian / readiness (advisory)', { conclusion: 'failure' })],
+    checkRuns: [checkRun('HopeLink Guardian / readiness (advisory)', { conclusion: 'failure' })],
   });
   assert.equal(result.status, 'passed');
   assert.ok(result.findings.some((item) => item.id.startsWith('checks.optional-failed.')));

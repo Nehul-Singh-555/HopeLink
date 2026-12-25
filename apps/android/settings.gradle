@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ResQNet"
+rootProject.name = "HopeLink"
 include ":app"

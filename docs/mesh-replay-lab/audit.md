@@ -2,7 +2,7 @@
 
 Status: audited against `packages/mesh-simulator` on `feat/mesh-replay-lab`.
 
-This document records what the ResQNet simulator actually records, what a
+This document records what the HopeLink simulator actually records, what a
 browser can honestly reconstruct from a report, and what it cannot. The Replay
 Lab is built against this document: every limitation listed here is surfaced in
 the UI rather than papered over.

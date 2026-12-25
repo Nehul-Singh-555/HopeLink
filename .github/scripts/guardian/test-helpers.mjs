@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-export const REPOSITORY = 'Gautam-aman/ResQNet';
+export const REPOSITORY = 'hopelink/hopelink';
 export const BOT_LOGIN = 'github-actions[bot]';
 export const NOW = Date.parse('2026-10-22T12:00:00Z');
 
@@ -25,7 +25,7 @@ export function makePull(overrides = {}) {
     user: { login: 'alice', type: 'User' },
     author_association: 'CONTRIBUTOR',
     base: { ref: 'main', repo: { full_name: REPOSITORY } },
-    head: { sha: 'a'.repeat(40), repo: { full_name: 'alice/ResQNet' } },
+    head: { sha: 'a'.repeat(40), repo: { full_name: 'alice/HopeLink' } },
     labels: [],
     created_at: '2026-10-01T00:00:00Z',
     updated_at: '2026-10-20T00:00:00Z',
@@ -330,7 +330,7 @@ export function baseConfig(overrides = {}) {
     aiReviewLogin: 'coderabbitai[bot]',
     staleDays: 30,
     noChecksGraceMinutes: 15,
-    maintainers: ['Gautam-aman'],
+    maintainers: ['hopelink-maintainer'],
     botLogin: BOT_LOGIN,
     checkRun: true,
     maxPullsPerRun: 25,

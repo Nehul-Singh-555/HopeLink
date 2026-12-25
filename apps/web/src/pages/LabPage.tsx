@@ -24,9 +24,9 @@ const TABS: { id: LabTab; label: string; icon: typeof PlayCircle }[] = [
 
 export function LabPage() {
   usePageMeta({
-    title: 'Mesh replay lab — ResQNet',
+    title: 'Mesh replay lab — HopeLink',
     description:
-      'Import a deterministic ResQNet Java simulator report and inspect the recorded topology, event stream, message handoffs and metrics. Files are read locally; nothing is uploaded.',
+      'Import a deterministic HopeLink Java simulator report and inspect the recorded topology, event stream, message handoffs and metrics. Files are read locally; nothing is uploaded.',
     path: '/lab',
   });
 
@@ -59,7 +59,7 @@ export function LabPage() {
             <span className="font-display font-normal italic">Not</span> the headline.
           </>
         }
-        body="Import a report written by the ResQNet Java simulator and inspect the evidence at its own resolution: the recorded topology, every event, the handoffs behind a message, and the metrics the run actually measured."
+        body="Import a report written by the HopeLink Java simulator and inspect the evidence at its own resolution: the recorded topology, every event, the handoffs behind a message, and the metrics the run actually measured."
         aside={
           <div className="rounded-2xl border border-base-600 bg-base-900/70 p-5">
             <StatusChip tone="pending">Simulated</StatusChip>
@@ -69,7 +69,7 @@ export function LabPage() {
             <dl className="mt-4 space-y-3 text-xs">
               <div className="flex justify-between gap-4">
                 <dt className="text-ink-tertiary">Source</dt>
-                <dd className="text-right text-ink-secondary">ResQNet Java simulator</dd>
+                <dd className="text-right text-ink-secondary">HopeLink Java simulator</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-ink-tertiary">Determinism</dt>

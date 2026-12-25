@@ -12,9 +12,9 @@ import { usePageMeta } from '@/lib/seo';
 
 export function LandingPage() {
   usePageMeta({
-    title: 'ResQNet — when the signal disappears, the message keeps moving',
+    title: 'HopeLink — when the signal disappears, the message keeps moving',
     description:
-      'ResQNet is an open-source, local-first emergency messaging prototype. Nearby Android phones sign, store and relay SOS messages without a tower, server or account.',
+      'HopeLink is an open-source, local-first emergency messaging prototype. Nearby Android phones sign, store and relay SOS messages without a tower, server or account.',
     path: '/',
   });
 

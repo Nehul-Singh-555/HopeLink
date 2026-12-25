@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'dev.resqnet.android'
+    namespace 'dev.hopelink.android'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'dev.resqnet.android'
+        applicationId 'dev.hopelink.android'
         // Android 8.0. This is not arbitrary: java.util.Base64, which the
         // device identity needs to publish its public key, arrived in API 26.
         minSdk 26
@@ -49,10 +49,10 @@ android {
     // silently falling back to the debug key: an APK signed with the debug key
     // looks installable and must never reach a tester by accident.
 
-    def keystoreFilePath = providers.gradleProperty('RESQNET_KEYSTORE_FILE').orNull
-    def keystorePasswordValue = providers.gradleProperty('RESQNET_KEYSTORE_PASSWORD').orNull
-    def keyAliasValue = providers.gradleProperty('RESQNET_KEY_ALIAS').orNull
-    def keyPasswordValue = providers.gradleProperty('RESQNET_KEY_PASSWORD').orNull
+    def keystoreFilePath = providers.gradleProperty('HOPELINK_KEYSTORE_FILE').orNull
+    def keystorePasswordValue = providers.gradleProperty('HOPELINK_KEYSTORE_PASSWORD').orNull
+    def keyAliasValue = providers.gradleProperty('HOPELINK_KEY_ALIAS').orNull
+    def keyPasswordValue = providers.gradleProperty('HOPELINK_KEY_PASSWORD').orNull
     def hasReleaseSigning = keystoreFilePath && keystorePasswordValue
             && keyAliasValue && keyPasswordValue
             && file(keystoreFilePath).exists()
@@ -131,7 +131,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.11.0'
 
     // Peer discovery and the byte pipe. Nearby Connections handles the radio
-    // link only; multi-hop routing above it is ResQNet's own responsibility and
+    // link only; multi-hop routing above it is HopeLink's own responsibility and
     // lives in mesh-core.
     implementation 'com.google.android.gms:play-services-nearby:19.5.1'
 

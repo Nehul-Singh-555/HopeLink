@@ -1,5 +1,5 @@
 /**
- * The shape of a ResQNet simulator report, as consumed by the Replay Lab.
+ * The shape of a HopeLink simulator report, as consumed by the Replay Lab.
  *
  * <p>These types describe the JSON that `SimulationReport#toJson()` writes.
  * They are deliberately narrower than the file: the Lab reads the members it

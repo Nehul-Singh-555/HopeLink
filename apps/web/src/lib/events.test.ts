@@ -53,7 +53,7 @@ describe('EventStream', () => {
 
     expect(sockets).toHaveLength(1);
     expect(sockets[0]!.url).not.toContain('secret-token');
-    expect(sockets[0]!.protocols).toEqual(['resqnet.v1', 'bearer.secret-token']);
+    expect(sockets[0]!.protocols).toEqual(['hopelink.v1', 'bearer.secret-token']);
   });
 
   it('does not open a socket without a token', () => {

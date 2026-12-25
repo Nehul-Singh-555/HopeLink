@@ -1,4 +1,4 @@
-# ResQNet v0.2.0-beta — Android Experimental Preview
+# HopeLink v0.2.0-beta — Android Experimental Preview
 
 **Experimental pre-release**
 
@@ -16,7 +16,7 @@ centre — has been present since v0.1.0-alpha and is unchanged in kind.
 
 ### The Android APK
 
-The headline change. `dev.resqnet.android`, signed with a release keystore and
+The headline change. `dev.hopelink.android`, signed with a release keystore and
 verified with `apksigner`, installable on any device running Android 8.0 (API
 26) or newer.
 
@@ -126,7 +126,7 @@ measurements.
 
 ### Android
 
-1. Download `resqnet-v0.2.0-beta-release.apk` from this release.
+1. Download `hopelink-v0.2.0-beta-release.apk` from this release.
 2. Verify its SHA-256 against `SHA256SUMS` before installing.
 3. When Android prompts, allow installation from the source you downloaded it
    from. Only ever do this for an APK you obtained from this repository's
@@ -137,7 +137,7 @@ measurements.
    default.
 7. Test communication with a second device.
 
-Do not install `resqnet-v0.2.0-beta-debug.apk`. It is included for side-by-side
+Do not install `hopelink-v0.2.0-beta-debug.apk`. It is included for side-by-side
 hardware testing only; it carries the `.debug` application-id suffix and is
 debug-signed.
 

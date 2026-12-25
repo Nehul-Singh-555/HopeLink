@@ -182,7 +182,7 @@ export function renderSummaryBody({
   const omitted = Math.max(0, (outcome.findings?.length ?? 0) - rows.length);
   const head = shortSha(pull?.head?.sha);
   const lines = [
-    `## ${codeSpan('ResQNet Guardian')} — ${stateText}`,
+    `## ${codeSpan('HopeLink Guardian')} — ${stateText}`,
     '',
     escapeInline(STATE_DESCRIPTIONS[state] ?? STATE_DESCRIPTIONS[STATES.UNKNOWN], { maxLength: 500 }),
     '',
@@ -290,7 +290,7 @@ export async function reconcileSummary({
 
 export function buildCommandReply({ login, command, message, state, findings = [] }) {
   const lines = [
-    '<!-- resqnet-guardian-command -->',
+    '<!-- hopelink-guardian-command -->',
     `**Guardian** · ${codeSpan(`/guardian ${command}`)}`,
     '',
     message,

@@ -5,17 +5,17 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.resqnet</groupId>
-    <artifactId>resqnet-parent</artifactId>
+    <groupId>dev.hopelink</groupId>
+    <artifactId>hopelink-parent</artifactId>
     <version>0.2.0-beta</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>mesh-core</artifactId>
   <packaging>jar</packaging>
-  <name>ResQNet Mesh Core</name>
+  <name>HopeLink Mesh Core</name>
   <description>
-    Platform independent ResQNet routing engine: protocol envelopes, binary
+    Platform independent HopeLink routing engine: protocol envelopes, binary
     codec, controlled-flooding multi-hop forwarding, deduplication, hop/expiry
     enforcement, end-to-end acknowledgements, persistent store-and-forward
     coordination and offline advisory triage.
@@ -27,7 +27,7 @@
   <dependencies>
     <!--
       HPKE only: Tink supplies the vetted X25519 HKDF-SHA256 AES-256-GCM
-      implementation and keyset parsing. ResQNet never implements a primitive or
+      implementation and keyset parsing. HopeLink never implements a primitive or
       samples a nonce itself.
     -->
     <dependency>

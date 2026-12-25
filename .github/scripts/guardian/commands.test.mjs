@@ -98,7 +98,7 @@ test('status reports the last recorded state and never invents one', async () =>
   assert.equal(empty.calls.evaluate.length, 0);
 
   const metadata = encodeStateMetadata({ state: STATES.AWAITING_HUMAN_REVIEW, headSha: pull.head.sha });
-  const recorded = setup({ comments: [makeComment({ body: `<!-- resqnet-guardian-summary -->\n<!-- resqnet-guardian-state:${metadata} -->` })] });
+  const recorded = setup({ comments: [makeComment({ body: `<!-- hopelink-guardian-summary -->\n<!-- hopelink-guardian-state:${metadata} -->` })] });
   await handleGuardianCommand({
     api: recorded.api,
     event: event(),
@@ -320,5 +320,5 @@ test('permission lookup failures do not write a dismissal', async () => {
 
 test('summary metadata in a command reply is not interpreted as a summary', () => {
   const metadata = encodeStateMetadata({ state: STATES.AWAITING_HUMAN_REVIEW, headSha: pull.head.sha });
-  assert.equal(parseStateMetadata(`<!-- resqnet-guardian-command -->\n${metadata}`), null);
+  assert.equal(parseStateMetadata(`<!-- hopelink-guardian-command -->\n${metadata}`), null);
 });

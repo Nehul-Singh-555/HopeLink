@@ -24,7 +24,7 @@ await delay(700);
 try {
   const child = spawn(process.execPath, [scriptArg, ...rest], {
     stdio: 'inherit',
-    env: { ...process.env, RESQNET_BASE_URL: 'http://localhost:4173' },
+    env: { ...process.env, HOPELINK_BASE_URL: 'http://localhost:4173' },
   });
   const code = await new Promise((resolve) => child.on('exit', resolve));
   process.exit(code ?? 0);

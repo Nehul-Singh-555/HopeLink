@@ -1,9 +1,9 @@
 {
-  "name": "resqnet-web",
+  "name": "hopelink-web",
   "private": true,
   "version": "0.2.0-beta",
   "type": "module",
-  "description": "ResQNet public site and responder command centre",
+  "description": "HopeLink public site and responder command centre",
   "engines": {
     "node": ">=24 <25"
   },

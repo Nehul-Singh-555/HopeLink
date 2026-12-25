@@ -49,7 +49,7 @@ export function parseLatestAndroidRelease(payload: unknown): AndroidRelease | nu
     const apk = assets.find(
       (asset) =>
         typeof asset.name === 'string' &&
-        /^resqnet-v.+-release\.apk$/.test(asset.name) &&
+        /^hopelink-v.+-release\.apk$/.test(asset.name) &&
         isReleaseDownload(asset.browser_download_url),
     );
 

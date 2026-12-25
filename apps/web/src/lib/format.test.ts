@@ -118,7 +118,7 @@ describe('format', () => {
   });
 
   it('shortens an identifier without losing its recognisable head', () => {
-    expect(shortId('rqn1_0123456789abcdef', 10)).toBe('rqn1_01234…');
+    expect(shortId('hpl1_0123456789abcdef', 10)).toBe('hpl1_01234…');
     expect(shortId('short', 10)).toBe('short');
     expect(shortId(null)).toBe('—');
   });

@@ -3,8 +3,8 @@ import { createGitHubClient } from './lib/github-client.mjs';
 import { CONTRIBUTOR_INTEREST_MARKER_PREFIX as MARKER } from './lib/markers.mjs';
 
 const LIMIT = 2;
-const HELP_URL = 'https://github.com/Gautam-aman/ResQNet/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
-const GUIDE_URL = 'https://github.com/Gautam-aman/ResQNet/blob/main/CONTRIBUTING.md';
+const HELP_URL = 'https://github.com/hopelink/hopelink/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
+const GUIDE_URL = 'https://github.com/hopelink/hopelink/blob/main/CONTRIBUTING.md';
 const INTEREST_PATTERNS = [
   /\b(?:i(?:'d| would)?|we(?:'d| would)?|would|'d)?(?:\s+(?:really|also|just))*\s*(?:like|love|want) to (?:work on|contribute(?: to)?|help(?: (?:with|on))?|take(?: on)?|handle|fix|resolve|implement|improve|be assigned)\b/i,
   /\b(?:i(?:'m| am)|we(?:'re| are)) (?:very |really )?interested in (?:working on|contributing(?: to)?|helping(?: (?:with|on))?|taking(?: on)?|this|the)\b/i,
@@ -54,7 +54,7 @@ export async function handle(event, api) {
     const marker = `${MARKER}${login.toLowerCase()} -->`;
     const comments = await api.comments(number);
     if (comments.some((item) => isBot(item.user) && item.body?.includes(marker))) return;
-    await say(`${marker}\nHey @${login}! Thanks for your interest in ResQNet! 🚀\n\nFeel free to take this up. Comment \`/assign\` to claim the issue. Our [setup and contribution guide](${GUIDE_URL}) can help you get started. Looking forward to your PR!`);
+    await say(`${marker}\nHey @${login}! Thanks for your interest in HopeLink! 🚀\n\nFeel free to take this up. Comment \`/assign\` to claim the issue. Our [setup and contribution guide](${GUIDE_URL}) can help you get started. Looking forward to your PR!`);
     return;
   }
 

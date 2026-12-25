@@ -157,10 +157,10 @@ mvn -q -pl packages/mesh-simulator -am package -DskipTests
 CP=packages/mesh-simulator/target/classes:packages/mesh-core/target/classes
 
 # Graph properties: diameter and the share of pairs within each budget.
-java -cp $CP dev.resqnet.mesh.simulator.diagnostics.TopologyDiagnostics
+java -cp $CP dev.hopelink.mesh.simulator.diagnostics.TopologyDiagnostics
 
 # Directed only, so broadcasts that cannot be acknowledged do not distort it.
-java -cp $CP dev.resqnet.mesh.simulator.SimulatorCli \
+java -cp $CP dev.hopelink.mesh.simulator.SimulatorCli \
   --topology mesh --nodes 100 --messages 400 --broadcast 0 \
   --churn 0 --seed 11 --rounds 60 --hops 8
 

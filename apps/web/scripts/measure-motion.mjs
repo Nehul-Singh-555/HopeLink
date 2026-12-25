@@ -9,7 +9,7 @@
  */
 import { chromium } from 'playwright';
 
-const base = process.env.RESQNET_BASE_URL ?? 'http://localhost:4173';
+const base = process.env.HOPELINK_BASE_URL ?? 'http://localhost:4173';
 const target = process.argv[2] ?? base;
 const reduced = process.argv.includes('--reduced');
 

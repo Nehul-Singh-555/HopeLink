@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/Gautam-aman/ResQNet/blob/main/SECURITY.md).
+        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/hopelink/hopelink/blob/main/SECURITY.md).
 
         Say plainly whether you reproduced this, read it from source, or inferred it. The project treats those as different evidence levels.
 
@@ -81,7 +81,7 @@ body:
     attributes:
       label: Relevant code
       description: File and line references, or a link to the exact revision.
-      placeholder: apps/android/app/src/main/java/dev/resqnet/android/transport/NearbyTransport.java:498
+      placeholder: apps/android/app/src/main/java/dev/hopelink/android/transport/NearbyTransport.java:498
     validations:
       required: false
 

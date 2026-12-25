@@ -7,8 +7,8 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const base = process.env.RESQNET_BASE_URL ?? 'http://localhost:4173';
-const outDir = process.argv[2] ?? '/tmp/resqnet-verify';
+const base = process.env.HOPELINK_BASE_URL ?? 'http://localhost:4173';
+const outDir = process.argv[2] ?? '/tmp/hopelink-verify';
 const reduced = process.argv.includes('--reduced');
 const noWebGL = process.argv.includes('--no-webgl');
 const mobile = process.argv.includes('--mobile');

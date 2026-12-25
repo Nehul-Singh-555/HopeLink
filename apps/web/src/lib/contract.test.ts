@@ -33,7 +33,7 @@ describe('backend payload contract', () => {
     "statusLabel": "New",
     "advisory": true,
     "locationShared": false,
-    "sourceDeviceId": "rqn1_4f59672710e6d8e6568068b9b52a43ab",
+    "sourceDeviceId": "hpl1_4f59672710e6d8e6568068b9b52a43ab",
     "createdAt": "2026-10-15T18:56:43.309721Z",
     "updatedAt": "2026-10-15T18:56:43.309721Z",
     "messageCount": 1

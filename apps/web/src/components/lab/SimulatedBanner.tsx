@@ -33,7 +33,7 @@ export function SimulatedBanner({ detail, className = '' }: SimulatedBannerProps
         </p>
         <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">
           {detail ??
-            'Every figure below comes from a recorded run of the deterministic ResQNet Java simulator. Nothing here measures a physical radio, an Android handset or a field deployment.'}
+            'Every figure below comes from a recorded run of the deterministic HopeLink Java simulator. Nothing here measures a physical radio, an Android handset or a field deployment.'}
         </p>
       </div>
     </div>

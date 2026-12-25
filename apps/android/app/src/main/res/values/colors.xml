@@ -1,32 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ResQNet's Android palette mirrors the web dashboard: a near-black emergency
-  surface, restrained red reserved exclusively for life-safety actions, cyan for
-  active networking, emerald for confirmed delivery. Colour is never the only
-  signal; every state also carries a label, because colour alone fails for
-  colour-blind users exactly when the screen matters most.
+  HopeLink Android palette derived from Template.jpeg:
+  deep obsidian surfaces with subtle emerald undertones, vibrant HopeLink green
+  for connectivity and primary navigation, and crisp crimson/coral reserved for
+  emergency SOS actions. Colour is never the only signal; every state carries
+  a text label.
 -->
 <resources>
-    <color name="surface_base">#FF0B0E11</color>
-    <color name="surface_raised">#FF14181D</color>
-    <color name="surface_sunken">#FF07090B</color>
-    <color name="outline">#FF2A323B</color>
+    <color name="surface_base">#FF060A08</color>
+    <color name="surface_raised">#FF0F1612</color>
+    <color name="surface_sunken">#FF030504</color>
+    <color name="surface_card_alt">#FF151E19</color>
+    <color name="outline">#FF1F2D25</color>
+    <color name="outline_subtle">#FF19241E</color>
 
-    <color name="text_primary">#FFF3F6F8</color>
-    <color name="text_secondary">#FF9BA7B4</color>
-    <color name="text_disabled">#FF5C6773</color>
+    <color name="text_primary">#FFF5F7F6</color>
+    <color name="text_secondary">#FF9CA8A1</color>
+    <color name="text_disabled">#FF5C6B63</color>
 
-    <color name="emergency_red">#FFE03B3B</color>
-    <color name="emergency_red_pressed">#FFB72C2C</color>
-    <color name="emergency_red_soft">#33E03B3B</color>
+    <color name="hopelink_green">#FF4ADE80</color>
+    <color name="hopelink_green_bright">#FF5BE88D</color>
+    <color name="hopelink_green_dark">#FF16A34A</color>
+    <color name="hopelink_green_soft">#264ADE80</color>
+    <color name="hopelink_green_glow">#4D22C55E</color>
 
-    <color name="network_cyan">#FF2ED3E6</color>
-    <color name="network_cyan_soft">#332ED3E6</color>
+    <color name="emergency_red">#FFEF4444</color>
+    <color name="emergency_red_coral">#FFFF6B6B</color>
+    <color name="emergency_red_pressed">#FFB91C1C</color>
+    <color name="emergency_red_soft">#2AEF4444</color>
+    <color name="sos_card_start">#FF3B1214</color>
+    <color name="sos_card_end">#FF190A0B</color>
+    <color name="sos_card_stroke">#FF7D2A2C</color>
 
-    <color name="delivered_emerald">#FF35C98A</color>
-    <color name="delivered_emerald_soft">#3335C98A</color>
+    <!-- Mapped to HopeLink green so existing references inherit the new theme -->
+    <color name="network_cyan">#FF4ADE80</color>
+    <color name="network_cyan_soft">#264ADE80</color>
 
-    <color name="warning_amber">#FFE8A33D</color>
+    <color name="delivered_emerald">#FF22C55E</color>
+    <color name="delivered_emerald_soft">#2622C55E</color>
+
+    <color name="warning_amber">#FFF59E0B</color>
+    <color name="warning_amber_soft">#26F59E0B</color>
 
     <color name="ripple_light">#22FFFFFF</color>
+    <color name="bottom_nav_bg">#FF0A0F0C</color>
 </resources>

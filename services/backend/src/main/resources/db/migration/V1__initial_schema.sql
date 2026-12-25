@@ -1,4 +1,4 @@
--- ResQNet coordination gateway, initial schema.
+-- HopeLink coordination gateway, initial schema.
 --
 -- Types are written in standard SQL rather than the PostgreSQL shorthand
 -- TIMESTAMPTZ so the identical migration runs against H2 in the test suite.

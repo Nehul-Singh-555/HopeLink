@@ -218,7 +218,7 @@
     {
       "index": 0,
       "label": "node-0",
-      "deviceId": "rqn1_b7a6694c4b95c8a28c05ba303978ccc5872f89b51f3f4851904c186705f1010f",
+      "deviceId": "hpl1_b7a6694c4b95c8a28c05ba303978ccc5872f89b51f3f4851904c186705f1010f",
       "keyFingerprint": "b7a6694c4b95c8a28c05ba303978ccc5872f89b51f3f4851904c186705f1010f",
       "originated": 1,
       "accepted": 0,
@@ -240,7 +240,7 @@
     {
       "index": 1,
       "label": "node-1",
-      "deviceId": "rqn1_359e04293ee4cf6d1292844bb8b41dbf842dccbe2040b2a4de77d48c5bdaf71c",
+      "deviceId": "hpl1_359e04293ee4cf6d1292844bb8b41dbf842dccbe2040b2a4de77d48c5bdaf71c",
       "keyFingerprint": "359e04293ee4cf6d1292844bb8b41dbf842dccbe2040b2a4de77d48c5bdaf71c",
       "originated": 3,
       "accepted": 1,
@@ -263,7 +263,7 @@
     {
       "index": 2,
       "label": "node-2",
-      "deviceId": "rqn1_67cf625dfcfffda058c7245a712705b94f80fcedf9f7c01cb3325cbec2640027",
+      "deviceId": "hpl1_67cf625dfcfffda058c7245a712705b94f80fcedf9f7c01cb3325cbec2640027",
       "keyFingerprint": "67cf625dfcfffda058c7245a712705b94f80fcedf9f7c01cb3325cbec2640027",
       "originated": 1,
       "accepted": 3,
@@ -287,7 +287,7 @@
     {
       "index": 3,
       "label": "node-3",
-      "deviceId": "rqn1_1145116c30bb1822bd400a4a9f0d520b485747fd01d439f211519e33a689a1c4",
+      "deviceId": "hpl1_1145116c30bb1822bd400a4a9f0d520b485747fd01d439f211519e33a689a1c4",
       "keyFingerprint": "1145116c30bb1822bd400a4a9f0d520b485747fd01d439f211519e33a689a1c4",
       "originated": 1,
       "accepted": 4,
@@ -311,7 +311,7 @@
     {
       "index": 4,
       "label": "node-4",
-      "deviceId": "rqn1_d60474b3a410abae2de0b717b5d5bfbc9461715b78b14f31c724acc9a2238efc",
+      "deviceId": "hpl1_d60474b3a410abae2de0b717b5d5bfbc9461715b78b14f31c724acc9a2238efc",
       "keyFingerprint": "d60474b3a410abae2de0b717b5d5bfbc9461715b78b14f31c724acc9a2238efc",
       "originated": 1,
       "accepted": 4,
@@ -335,7 +335,7 @@
     {
       "index": 5,
       "label": "node-5",
-      "deviceId": "rqn1_cdbe4d077921ee39da21ac3b333bc76ab8a2e48aaedb9d02dd3521a789f2e305",
+      "deviceId": "hpl1_cdbe4d077921ee39da21ac3b333bc76ab8a2e48aaedb9d02dd3521a789f2e305",
       "keyFingerprint": "cdbe4d077921ee39da21ac3b333bc76ab8a2e48aaedb9d02dd3521a789f2e305",
       "originated": 3,
       "accepted": 1,

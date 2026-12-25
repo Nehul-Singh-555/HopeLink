@@ -59,8 +59,7 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported privately to the maintainer,
-[@Gautam-aman](https://github.com/Gautam-aman), through GitHub. Do not open a
+reported privately to the project maintainers. Do not open a
 public issue about a conduct report. All complaints will be reviewed and
 investigated promptly and fairly.
 

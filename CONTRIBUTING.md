@@ -1,6 +1,6 @@
-# Contributing to ResQNet
+# Contributing to HopeLink
 
-ResQNet is safety-adjacent software: a routing bug can send a rescue request to
+HopeLink is safety-adjacent software: a routing bug can send a rescue request to
 the wrong place, and a UI bug can make a responder believe the mesh is healthy
 when it is not. Contributions are welcome, but correctness and honest evidence
 matter more than speed.
@@ -9,17 +9,12 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Contributor quickstart
 
-**[Find an open good first issue](https://github.com/Gautam-aman/ResQNet/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)**
-or browse the [contributor page](https://res-q-net-silk.vercel.app/contribute).
-GitHub is the authority for status and assignment. Check assignees, comment
-`/assign`, and wait for confirmation. If you are stuck, describe the command,
+Check assignees, comment `/assign`, and wait for confirmation. If you are stuck, describe the command,
 error and what you tried in the issue; ask a maintainer for a smaller first step.
 
-1. Fork on GitHub, then clone **your fork** and create a branch:
+1. Fork the repository, then clone **your fork** and create a branch:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/ResQNet.git
-   cd ResQNet
    git switch -c contribution/short-description
    ```
 
@@ -93,8 +88,7 @@ production readiness. The detailed policies below explain what reviewers need.
 - Triage issues: reproduce a report, narrow it down, or confirm which component
   is responsible.
 
-Good places to start are issues labelled
-[`good first issue`](https://github.com/Gautam-aman/ResQNet/labels/good%20first%20issue).
+Good places to start are issues labelled `good first issue`.
 Comment on the issue before starting so work is not duplicated.
 
 ### Claiming an issue
@@ -132,7 +126,7 @@ merge decision.
 
 ### Guardian readiness
 
-[ResQNet Guardian](docs/guardian.md) records a deterministic readiness state in
+[HopeLink Guardian](docs/guardian.md) records a deterministic readiness state in
 one summary comment per pull request and edits that comment in place. The states
 are `AWAITING_ASSIGNMENT`, `NEEDS_CHANGES`, `CHECKS_RUNNING`, `CHECKS_FAILED`,
 `INFRASTRUCTURE_BLOCKED`, `AWAITING_AI_REVIEW`, `READY_FOR_MAINTAINER_REVIEW`,
@@ -200,14 +194,12 @@ treating it as resolved.
   the backend test suite uses H2
 
 ```bash
-git clone https://github.com/Gautam-aman/ResQNet.git
-cd ResQNet
 mvn -q package
 cd apps/web && npm ci && npm run build
 ```
 
 Running the gateway and the web dev server, including the required
-`RESQNET_JWT_SECRET` and `RESQNET_GATEWAY_TOKEN` variables, is documented in the
+`HOPELINK_JWT_SECRET` and `HOPELINK_GATEWAY_TOKEN` variables, is documented in the
 [README](Readme.md#run-the-gateway). Do not commit secrets, keystores, or
 `local.properties`.
 

@@ -1,26 +1,26 @@
-# Local ResQNet stack: PostgreSQL and the coordination gateway.
+# Local HopeLink stack: PostgreSQL and the coordination gateway.
 #
 # The gateway is optional by design. Nothing in the mesh depends on it, and the
 # emergency network on a handset works with this entire file stopped.
 
-name: resqnet
+name: hopelink
 
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: resqnet-postgres
+    container_name: hopelink-postgres
     environment:
-      POSTGRES_DB: resqnet
-      POSTGRES_USER: resqnet
+      POSTGRES_DB: hopelink
+      POSTGRES_USER: hopelink
       # Local development only. A real deployment supplies this from a secret
       # store and never commits a value here.
-      POSTGRES_PASSWORD: resqnet-local
+      POSTGRES_PASSWORD: hopelink-local
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U resqnet -d resqnet"]
+      test: ["CMD-SHELL", "pg_isready -U hopelink -d hopelink"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -30,21 +30,21 @@ services:
     build:
       context: ../..
       dockerfile: infrastructure/docker/backend.Dockerfile
-    container_name: resqnet-gateway
+    container_name: hopelink-gateway
     depends_on:
       postgres:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      RESQNET_DB_URL: jdbc:postgresql://postgres:5432/resqnet
-      RESQNET_DB_USER: resqnet
-      RESQNET_DB_PASSWORD: resqnet-local
+      HOPELINK_DB_URL: jdbc:postgresql://postgres:5432/hopelink
+      HOPELINK_DB_USER: hopelink
+      HOPELINK_DB_PASSWORD: hopelink-local
       # Required in every non-development profile. Generate with:
       #   openssl rand -base64 48
       # Overridden through the environment; never committed.
-      RESQNET_JWT_SECRET: ${RESQNET_JWT_SECRET:?set RESQNET_JWT_SECRET in your environment}
-      RESQNET_GATEWAY_TOKEN: ${RESQNET_GATEWAY_TOKEN:?set RESQNET_GATEWAY_TOKEN in your environment}
-      RESQNET_ALLOWED_ORIGINS: ${RESQNET_ALLOWED_ORIGINS:-http://localhost:5173}
+      HOPELINK_JWT_SECRET: ${HOPELINK_JWT_SECRET:?set HOPELINK_JWT_SECRET in your environment}
+      HOPELINK_GATEWAY_TOKEN: ${HOPELINK_GATEWAY_TOKEN:?set HOPELINK_GATEWAY_TOKEN in your environment}
+      HOPELINK_ALLOWED_ORIGINS: ${HOPELINK_ALLOWED_ORIGINS:-http://localhost:5173}
     ports:
       - "8080:8080"
     healthcheck:

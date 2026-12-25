@@ -22,10 +22,10 @@
 # thing.
 spring:
   datasource:
-    url: ${TEST_PG_URL:jdbc:postgresql://localhost:5432/resqnet_test}
+    url: ${TEST_PG_URL:jdbc:postgresql://localhost:5432/hopelink_test}
     driver-class-name: org.postgresql.Driver
-    username: ${TEST_PG_USER:resqnet}
-    password: ${TEST_PG_PASSWORD:resqnet}
+    username: ${TEST_PG_USER:hopelink}
+    password: ${TEST_PG_PASSWORD:hopelink}
     hikari:
       # Small pool: CI runs these tests in one JVM against one container, and a
       # larger pool just adds connection churn against the service container.
@@ -47,7 +47,7 @@ spring:
     # not correctly ordered fails here rather than in a deployment.
     clean-disabled: false
 
-resqnet:
+hopelink:
   security:
     jwt-secret: "postgres-profile-secret-long-enough-to-pass-32"
     token-ttl-minutes: 30
@@ -58,5 +58,5 @@ resqnet:
 logging:
   level:
     root: WARN
-    dev.resqnet.backend: INFO
+    dev.hopelink.backend: INFO
     org.flywaydb: INFO

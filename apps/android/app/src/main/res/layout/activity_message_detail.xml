@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
-            android:textAppearance="@style/TextAppearance.ResQNet.Section" />
+            android:textAppearance="@style/TextAppearance.HopeLink.Section" />
 
         <TextView
             android:id="@+id/detailBody"
@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
             android:text="@string/history_title"
-            android:textAppearance="@style/TextAppearance.ResQNet.Section" />
+            android:textAppearance="@style/TextAppearance.HopeLink.Section" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/detailHistory"

@@ -59,7 +59,7 @@ export function Footer() {
             >
               <BrandMark className="h-9 w-9 text-network" />
               <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink-primary">
-                RESQNET
+                HOPELINK
               </span>
             </Link>
             <p className="mt-6 text-[14px] leading-relaxed text-ink-secondary">
@@ -111,7 +111,7 @@ export function Footer() {
 
         <div className="mt-16 select-none border-t border-white/[0.07] pt-10" aria-hidden="true">
           <p className="text-[clamp(3.4rem,12.5vw,11rem)] font-semibold leading-[0.76] tracking-[-0.06em] text-white/[0.045]">
-            RESQNET
+            HOPELINK
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export function Footer() {
             </span>
           </p>
           <p className="shrink-0 text-[10px] uppercase tracking-[0.16em] text-ink-tertiary">
-            © {new Date().getFullYear()} ResQNet · MIT licensed
+            © {new Date().getFullYear()} HopeLink · MIT licensed
           </p>
         </div>
       </div>

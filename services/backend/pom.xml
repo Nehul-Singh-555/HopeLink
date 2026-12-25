@@ -5,15 +5,15 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.resqnet</groupId>
-    <artifactId>resqnet-parent</artifactId>
+    <groupId>dev.hopelink</groupId>
+    <artifactId>hopelink-parent</artifactId>
     <version>0.2.0-beta</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>backend</artifactId>
   <packaging>jar</packaging>
-  <name>ResQNet Coordination Gateway</name>
+  <name>HopeLink Coordination Gateway</name>
   <description>
     Optional coordination backend. Not part of the emergency network: the mesh
     on a handset works with this service completely absent, and every dependency
@@ -23,7 +23,7 @@
   <properties>
     <spring-boot.version>3.5.9</spring-boot.version>
     <springdoc.version>2.8.9</springdoc.version>
-    <exec.mainClass>dev.resqnet.backend.ResQNetBackendApplication</exec.mainClass>
+    <exec.mainClass>dev.hopelink.backend.HopeLinkBackendApplication</exec.mainClass>
   </properties>
 
   <dependencies>

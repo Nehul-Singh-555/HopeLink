@@ -99,7 +99,7 @@ export function SiteHeader() {
           to="/"
           onClick={close}
           className="group flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-network"
-          aria-label="ResQNet home"
+          aria-label="HopeLink home"
           data-cursor="Home"
         >
           <span className="relative grid h-9 w-9 place-items-center">
@@ -111,7 +111,7 @@ export function SiteHeader() {
           </span>
           <span className="flex flex-col">
             <span className="text-[15px] font-semibold leading-none tracking-[-0.02em] text-ink-primary">
-              RESQNET
+              HOPELINK
             </span>
             <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.24em] text-ink-tertiary">
               Local-first mesh
@@ -142,7 +142,7 @@ export function SiteHeader() {
             href={GITHUB_REPO}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="ResQNet on GitHub"
+            aria-label="HopeLink on GitHub"
             data-cursor="Source"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-transparent text-ink-secondary transition-colors hover:border-white/10 hover:bg-white/[0.03] hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-network"
           >
@@ -241,7 +241,7 @@ export function SiteHeader() {
                   href={GITHUB_REPO}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label="ResQNet on GitHub"
+                  aria-label="HopeLink on GitHub"
                   className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-full border border-white/10 text-ink-secondary"
                 >
                   <Github size={17} aria-hidden="true" />

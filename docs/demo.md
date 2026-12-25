@@ -1,9 +1,9 @@
-# ResQNet live demo
+# HopeLink live demo
 
 A demonstration that shows the system working and, more importantly, shows it
 being honest when it cannot.
 
-The whole point of ResQNet is a single question: **did they get it?** Every
+The whole point of HopeLink is a single question: **did they get it?** Every
 decision in the project comes back to that. So the demo is built around showing
 the answer being honest under failure, not around a happy path where everything
 succeeds and nothing is proven.
@@ -50,7 +50,7 @@ mvn -q -pl packages/mesh-core install -DskipTests
 mvn -q -pl packages/mesh-simulator -am package -DskipTests
 
 CP=packages/mesh-simulator/target/classes:packages/mesh-core/target/classes
-java -cp $CP dev.resqnet.mesh.simulator.demo.DemoScenario
+java -cp $CP dev.hopelink.mesh.simulator.demo.DemoScenario
 ```
 
 It prints seven numbered stages and exits non-zero if any of them misbehaves.
@@ -80,11 +80,11 @@ Say, unprompted: "this is a simulation. I have not run this on three phones."
 ## Part 1 — Set up the gateway (90 seconds)
 
 ```bash
-export RESQNET_JWT_SECRET="demo-secret-that-is-long-enough-to-pass-32"
-export RESQNET_GATEWAY_TOKEN="demo-device-token"
-export RESQNET_DB_URL="jdbc:h2:file:/tmp/resqnet-demo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE"
-export RESQNET_DB_USER=sa
-export RESQNET_DB_PASSWORD=""
+export HOPELINK_JWT_SECRET="demo-secret-that-is-long-enough-to-pass-32"
+export HOPELINK_GATEWAY_TOKEN="demo-device-token"
+export HOPELINK_DB_URL="jdbc:h2:file:/tmp/hopelink-demo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE"
+export HOPELINK_DB_USER=sa
+export HOPELINK_DB_PASSWORD=""
 
 java -jar services/backend/target/backend-*.jar \
   --spring.profiles.active=dev &
@@ -98,7 +98,7 @@ echo ready
 ```
 
 **Point out:** the application refused to start earlier if you had not set
-`RESQNET_JWT_SECRET`. There is no default signing secret, because a default
+`HOPELINK_JWT_SECRET`. There is no default signing secret, because a default
 secret is a way to lose an entire incident queue.
 
 ---
@@ -108,11 +108,11 @@ secret is a way to lose an entire incident queue.
 ### Seed some incidents from devices
 
 ```bash
-export RESQNET_GATEWAY_TOKEN=demo-device-token
+export HOPELINK_GATEWAY_TOKEN=demo-device-token
 CP=packages/mesh-simulator/target/classes:packages/mesh-core/target/classes
 
 for topology in mesh ring two-cluster; do
-  java -cp $CP dev.resqnet.mesh.simulator.SimulatorCli \
+  java -cp $CP dev.hopelink.mesh.simulator.SimulatorCli \
     --topology $topology --nodes 12 --messages 40 --seed 7 --rounds 60 --quiet \
     --gateway http://localhost:8080/api/v1/simulations
 done
@@ -128,7 +128,7 @@ cannot be.
 cd apps/web && npm run dev
 ```
 
-Open `http://localhost:5173/command`, sign in as `admin` / `resqnet-dev`.
+Open `http://localhost:5173/command`, sign in as `admin` / `hopelink-dev`.
 
 **Point out, in this order:**
 
@@ -168,11 +168,11 @@ curl -X POST http://localhost:8080/api/v1/gateway/sync \
   -H 'Authorization: Bearer demo-device-token' \
   -d '{
     "source": "android",
-    "deviceId": "rqn1_demo_gateway",
+    "deviceId": "hpl1_demo_gateway",
     "records": [{
       "messageId": "demo-001", "state": "ACKNOWLEDGED", "priority": "SOS",
       "type": "EMERGENCY_REPORT", "category": "medical", "advisoryConfidence": 0.72,
-      "origin": "rqn1_demo_origin", "destination": "command",
+      "origin": "hpl1_demo_origin", "destination": "command",
       "createdAt": 1760000000000, "expiresAt": 1760000900000,
       "attempts": 2, "detail": "demo incident"
     }]
@@ -205,7 +205,7 @@ with the doors of the room closed. Android's radios do not reliably see through
 walls, and a demo where the phones can hear each other directly proves nothing
 about relaying.
 
-1. On all three: open ResQNet, grant the Nearby Devices permission.
+1. On all three: open HopeLink, grant the Nearby Devices permission.
 2. On B and C: start the mesh service and leave them alone.
 3. On A: start the mesh service, wait until the peer list shows B **and** C.
 4. On A: send an SOS addressed to C.
@@ -256,11 +256,11 @@ and Location services enabled system-wide.
 Two runs of the same seed must produce the same report:
 
 ```bash
-java -cp $CP dev.resqnet.mesh.simulator.SimulatorCli \
+java -cp $CP dev.hopelink.mesh.simulator.SimulatorCli \
   --topology mesh --nodes 12 --messages 30 --seed 42 --rounds 40 --quiet \
   --out /tmp/a.json
 
-java -cp $CP dev.resqnet.mesh.simulator.SimulatorCli \
+java -cp $CP dev.hopelink.mesh.simulator.SimulatorCli \
   --topology mesh --nodes 12 --messages 30 --seed 42 --rounds 40 --quiet \
   --out /tmp/b.json
 

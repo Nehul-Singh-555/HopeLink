@@ -32,7 +32,7 @@ export function ComparisonPanel() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'resqnet-mesh-replay-comparison.md';
+    anchor.download = 'hopelink-mesh-replay-comparison.md';
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);

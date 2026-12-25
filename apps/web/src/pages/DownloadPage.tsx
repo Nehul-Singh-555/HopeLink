@@ -49,9 +49,9 @@ const NOT_VERIFIED = [
 
 export function DownloadPage() {
   usePageMeta({
-    title: 'Android preview — ResQNet',
+    title: 'Android preview — HopeLink',
     description:
-      'Install the latest signed ResQNet Android experimental preview, verify its checksum and understand exactly what has and has not been tested.',
+      'Install the latest signed HopeLink Android experimental preview, verify its checksum and understand exactly what has and has not been tested.',
     path: '/download',
   });
 
@@ -74,7 +74,7 @@ export function DownloadPage() {
               <span className="text-xs font-normal text-ink-tertiary">API 26+</span>
             </p>
             <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
-              Package <span className="font-mono text-ink-tertiary">dev.resqnet.android</span>.
+              Package <span className="font-mono text-ink-tertiary">dev.hopelink.android</span>.
               Nearby-devices permission required.
             </p>
           </div>

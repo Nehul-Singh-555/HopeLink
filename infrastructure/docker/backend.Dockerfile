@@ -23,8 +23,8 @@ WORKDIR /app
 
 # Never run the gateway as root: a container escape should not land on a
 # privileged process.
-RUN addgroup -S resqnet && adduser -S resqnet -G resqnet
-USER resqnet
+RUN addgroup -S hopelink && adduser -S hopelink -G hopelink
+USER hopelink
 
 COPY --from=build /build/services/backend/target/backend-*.jar /app/gateway.jar
 

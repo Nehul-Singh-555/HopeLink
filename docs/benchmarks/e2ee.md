@@ -27,9 +27,9 @@ mvn -q -N install
 mvn -q -pl packages/mesh-core install -DskipTests
 mvn -q -pl packages/mesh-simulator -am -DskipTests package
 mvn -q -pl packages/mesh-simulator dependency:build-classpath \
-  -Dmdep.outputFile=/tmp/resqnet-cp.txt
-java -cp "packages/mesh-simulator/target/classes:packages/mesh-core/target/classes:$(cat /tmp/resqnet-cp.txt)" \
-  dev.resqnet.mesh.simulator.benchmark.E2eeBenchmark
+  -Dmdep.outputFile=/tmp/hopelink-cp.txt
+java -cp "packages/mesh-simulator/target/classes:packages/mesh-core/target/classes:$(cat /tmp/hopelink-cp.txt)" \
+  dev.hopelink.mesh.simulator.benchmark.E2eeBenchmark
 ```
 
 The 90-byte overhead reduces the cleartext budget per envelope rather than

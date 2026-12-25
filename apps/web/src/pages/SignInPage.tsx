@@ -47,7 +47,7 @@ export function SignInPage() {
         <div className="relative flex h-full flex-col justify-between p-12">
           <div className="flex items-center gap-2.5">
             <HeartPulse size={19} className="text-emergency" aria-hidden="true" />
-            <span className="text-sm font-semibold tracking-tight text-ink-primary">ResQNet</span>
+            <span className="text-sm font-semibold tracking-tight text-ink-primary">HopeLink</span>
           </div>
           <div className="max-w-md">
             <h2 className="text-3xl font-semibold leading-tight tracking-tightest text-ink-primary">

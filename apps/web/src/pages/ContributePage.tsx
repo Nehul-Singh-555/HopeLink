@@ -56,9 +56,9 @@ const PATHS = [
 
 export function ContributePage() {
   usePageMeta({
-    title: 'Contribute — ResQNet',
+    title: 'Contribute — HopeLink',
     description:
-      'Help test, break and improve ResQNet. Real hardware evidence, reproducible failures and careful security review are the most valuable contributions.',
+      'Help test, break and improve HopeLink. Real hardware evidence, reproducible failures and careful security review are the most valuable contributions.',
     path: '/contribute',
   });
 
@@ -72,7 +72,7 @@ export function ContributePage() {
             <span className="font-display font-normal italic">certainty.</span>
           </>
         }
-        body="ResQNet is safety-adjacent software. A routing bug can send a rescue request to the wrong place, and a UI bug can make a responder believe the mesh is healthy when it is not."
+        body="HopeLink is safety-adjacent software. A routing bug can send a rescue request to the wrong place, and a UI bug can make a responder believe the mesh is healthy when it is not."
         aside={
           <div className="rounded-2xl border border-base-600 bg-base-900/70 p-5">
             <p className="eyebrow">Before you start</p>

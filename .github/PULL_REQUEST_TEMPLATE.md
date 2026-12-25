@@ -2,7 +2,7 @@
 
 <!-- What changed, and why? One logical change per pull request. -->
 
-<!-- ResQNet Guardian records readiness in one summary comment and never merges,
+<!-- HopeLink Guardian records readiness in one summary comment and never merges,
      approves, or closes a pull request. See docs/guardian.md. -->
 
 ## Related issue

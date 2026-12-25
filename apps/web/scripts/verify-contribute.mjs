@@ -1,7 +1,7 @@
 /** Start npm run preview first. Screenshots stay outside the repository. */
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
-const out = process.argv[2] ?? '/tmp/resqnet-contributor-review';
+const out = process.argv[2] ?? '/tmp/hopelink-contributor-review';
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 let failures = 0;
@@ -12,12 +12,12 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    const response = await page.goto(`${process.env.RESQNET_BASE_URL ?? 'http://127.0.0.1:4173'}/contribute`);
+    const response = await page.goto(`${process.env.HOPELINK_BASE_URL ?? 'http://127.0.0.1:4173'}/contribute`);
     await page.getByRole('heading', { name: 'Your first contribution starts here.' }).waitFor();
     check(`${width}: page renders`, response.ok());
     check(`${width}: six cards`, await page.locator('article').count() === 6);
     const issueLinks = await page.getByRole('link', { name: /^Explore issue #/ }).evaluateAll(links => links.map(link => link.href));
-    check(`${width}: exact issue destinations`, JSON.stringify(issueLinks) === JSON.stringify([75, 83, 78, 68, 56, 84].map(issue => `https://github.com/Gautam-aman/ResQNet/issues/${issue}`)));
+    check(`${width}: exact issue destinations`, JSON.stringify(issueLinks) === JSON.stringify([75, 83, 78, 68, 56, 84].map(issue => `https://github.com/hopelink/hopelink/issues/${issue}`)));
     check(`${width}: no horizontal cropping`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     check(`${width}: status guidance`, await page.getByText(/Check GitHub for current scope, status and assignees/).isVisible());
     check(`${width}: live search`, (await page.getByRole('link', { name: 'See all current good first issues' }).getAttribute('href')).includes('is%3Aopen'));
@@ -39,7 +39,7 @@ try {
     await context.close();
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  await page.goto(`${process.env.RESQNET_BASE_URL ?? 'http://127.0.0.1:4173'}/contribute`);
+  await page.goto(`${process.env.HOPELINK_BASE_URL ?? 'http://127.0.0.1:4173'}/contribute`);
   for (const heading of await page.getByRole('heading').all()) await heading.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${out}/contribute-motion-desktop.png`, fullPage: true });
   check('ordinary motion: cards visible', await page.locator('article').first().isVisible());

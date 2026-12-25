@@ -117,7 +117,7 @@ jobs:
             echo "::error::signing material is committed:"; echo "$found"; exit 1
           fi
           for props in $(git ls-files | grep -E 'gradle\.properties$'); do
-            if git show "HEAD:$props" | grep -qE 'RESQNET_KEY|PASSWORD=|password='; then
+            if git show "HEAD:$props" | grep -qE 'HOPELINK_KEY|PASSWORD=|password='; then
               echo "::error::signing properties found in $props"; exit 1
             fi
           done
@@ -143,31 +143,31 @@ jobs:
       # above would have refused the run already.
       - name: Stage the release keystore
         env:
-          RESQNET_KEYSTORE_BASE64: ${{ secrets.RESQNET_KEYSTORE_BASE64 }}
-          RESQNET_KEYSTORE_PASSWORD: ${{ secrets.RESQNET_KEYSTORE_PASSWORD }}
-          RESQNET_KEY_ALIAS: ${{ secrets.RESQNET_KEY_ALIAS }}
-          RESQNET_KEY_PASSWORD: ${{ secrets.RESQNET_KEY_PASSWORD }}
+          HOPELINK_KEYSTORE_BASE64: ${{ secrets.HOPELINK_KEYSTORE_BASE64 }}
+          HOPELINK_KEYSTORE_PASSWORD: ${{ secrets.HOPELINK_KEYSTORE_PASSWORD }}
+          HOPELINK_KEY_ALIAS: ${{ secrets.HOPELINK_KEY_ALIAS }}
+          HOPELINK_KEY_PASSWORD: ${{ secrets.HOPELINK_KEY_PASSWORD }}
         run: |
-          if [ -z "$RESQNET_KEYSTORE_BASE64" ] || [ -z "$RESQNET_KEYSTORE_PASSWORD" ] \
-             || [ -z "$RESQNET_KEY_ALIAS" ] || [ -z "$RESQNET_KEY_PASSWORD" ]; then
+          if [ -z "$HOPELINK_KEYSTORE_BASE64" ] || [ -z "$HOPELINK_KEYSTORE_PASSWORD" ] \
+             || [ -z "$HOPELINK_KEY_ALIAS" ] || [ -z "$HOPELINK_KEY_PASSWORD" ]; then
             echo "::error::release signing secrets are not configured."
-            echo "::error::Set RESQNET_KEYSTORE_BASE64, RESQNET_KEYSTORE_PASSWORD," \
-                 "RESQNET_KEY_ALIAS and RESQNET_KEY_PASSWORD. An unsigned APK will" \
+            echo "::error::Set HOPELINK_KEYSTORE_BASE64, HOPELINK_KEYSTORE_PASSWORD," \
+                 "HOPELINK_KEY_ALIAS and HOPELINK_KEY_PASSWORD. An unsigned APK will" \
                  "not be published. See docs/release/0.2.0-beta/INSTALLATION.md."
             exit 1
           fi
           # Written to the runner's Gradle home, which is outside the checkout.
           # Nothing here is echoed: the passwords are in the environment and in
           # the file, and in neither place do they reach the log.
-          KEYSTORE="$RUNNER_TEMP/resqnet-release.jks"
-          printf '%s' "$RESQNET_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+          KEYSTORE="$RUNNER_TEMP/hopelink-release.jks"
+          printf '%s' "$HOPELINK_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
           umask 077
           mkdir -p "$HOME/.gradle"
           {
-            printf 'RESQNET_KEYSTORE_FILE=%s\n' "$KEYSTORE"
-            printf 'RESQNET_KEYSTORE_PASSWORD=%s\n' "$RESQNET_KEYSTORE_PASSWORD"
-            printf 'RESQNET_KEY_ALIAS=%s\n' "$RESQNET_KEY_ALIAS"
-            printf 'RESQNET_KEY_PASSWORD=%s\n' "$RESQNET_KEY_PASSWORD"
+            printf 'HOPELINK_KEYSTORE_FILE=%s\n' "$KEYSTORE"
+            printf 'HOPELINK_KEYSTORE_PASSWORD=%s\n' "$HOPELINK_KEYSTORE_PASSWORD"
+            printf 'HOPELINK_KEY_ALIAS=%s\n' "$HOPELINK_KEY_ALIAS"
+            printf 'HOPELINK_KEY_PASSWORD=%s\n' "$HOPELINK_KEY_PASSWORD"
           } > "$HOME/.gradle/gradle.properties"
           chmod 600 "$KEYSTORE" "$HOME/.gradle/gradle.properties"
           echo "signing material staged outside the checkout"
@@ -183,7 +183,7 @@ jobs:
         env:
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
-          APK="dist/resqnet-v$VERSION-release.apk"
+          APK="dist/hopelink-v$VERSION-release.apk"
           if [ ! -f "$APK" ]; then
             echo "::error::expected a SIGNED release APK at $APK"
             echo "dist/ contains:"; ls -la dist/
@@ -215,7 +215,7 @@ jobs:
             echo
             echo "| | |"
             echo "|---|---|"
-            echo "| File | \`resqnet-v$VERSION-release.apk\` |"
+            echo "| File | \`hopelink-v$VERSION-release.apk\` |"
             echo "| Size | $(du -h "$APK" | cut -f1) |"
             echo "| Package | \`$PKG\` |"
             echo "| versionName | \`$VN\` |"
@@ -230,8 +230,8 @@ jobs:
 
           # The debug build is deliberately never attached. It exists so a
           # release and a debug build can sit side by side on one handset.
-          if ls "dist/resqnet-v$VERSION-debug.apk" >/dev/null 2>&1; then
-            rm -f "dist/resqnet-v$VERSION-debug.apk"
+          if ls "dist/hopelink-v$VERSION-debug.apk" >/dev/null 2>&1; then
+            rm -f "dist/hopelink-v$VERSION-debug.apk"
             echo "debug APK removed from dist/; it is not a publishable artifact"
           fi
           # SHA256SUMS was written before the debug APK was removed, so it would
@@ -296,7 +296,7 @@ jobs:
           elif [ -f artifacts/RELEASE_NOTES.md ]; then
             cp artifacts/RELEASE_NOTES.md /tmp/notes.md
           else
-            printf 'Experimental pre-release of ResQNet.\n\nSee the README.\n' \
+            printf 'Experimental pre-release of HopeLink.\n\nSee the README.\n' \
               > /tmp/notes.md
           fi
           # The notes file may not end in a newline. If it does not, `cat`
@@ -304,9 +304,9 @@ jobs:
           # "Matching delimiter not found" for a value that was written
           # correctly. A newline first guarantees the delimiter starts its own.
           {
-            printf 'notes<<RESQNET_EOF\n'
+            printf 'notes<<HOPELINK_EOF\n'
             cat /tmp/notes.md
-            printf '\nRESQNET_EOF\n'
+            printf '\nHOPELINK_EOF\n'
           } >> "$GITHUB_OUTPUT"
 
       - name: Create the pre-release

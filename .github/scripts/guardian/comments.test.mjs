@@ -52,20 +52,20 @@ test('state metadata round-trips and bounds untrusted dismissal fields', () => {
       },
     },
   });
-  const parsed = parseStateMetadata(`<!-- resqnet-guardian-state:${encoded} -->`);
+  const parsed = parseStateMetadata(`<!-- hopelink-guardian-state:${encoded} -->`);
   assert.equal(parsed.state, STATES.CHECKS_FAILED);
   assert.equal(parsed.dismissals['checks.failed.test'].by, 'maintainer');
 });
 
 test('invalid or missing metadata is ignored rather than trusted', () => {
   assert.equal(parseStateMetadata('no metadata'), null);
-  assert.equal(parseStateMetadata('<!-- resqnet-guardian-state:not-base64! -->'), null);
-  assert.equal(parseStateMetadata(`<!-- resqnet-guardian-state:${Buffer.from('{"v":2}').toString('base64url')} -->`), null);
+  assert.equal(parseStateMetadata('<!-- hopelink-guardian-state:not-base64! -->'), null);
+  assert.equal(parseStateMetadata(`<!-- hopelink-guardian-state:${Buffer.from('{"v":2}').toString('base64url')} -->`), null);
 });
 
 test('summary body is deterministic for identical inputs', () => {
   assert.equal(body(), body());
-  assert.match(body(), /resqnet-guardian-summary/);
+  assert.match(body(), /hopelink-guardian-summary/);
   assert.match(body(), /AWAITING_HUMAN_REVIEW/);
   assert.match(body(), /checks\.passed/);
   assert.match(body(), /never merges/);
@@ -146,7 +146,7 @@ test('duplicate Guardian summaries are superseded, not left ambiguous', async ()
   });
   assert.equal(result.action, 'unchanged');
   assert.equal(api.state.comments.length, 2);
-  assert.match(api.state.comments[1].body, /resqnet-guardian-summary:superseded/);
+  assert.match(api.state.comments[1].body, /hopelink-guardian-summary:superseded/);
   assert.equal(findGuardianSummary(api.state.comments, BOT_LOGIN).duplicates.length, 0);
 });
 

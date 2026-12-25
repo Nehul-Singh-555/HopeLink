@@ -5,8 +5,8 @@
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 
-const base = process.env.RESQNET_BASE_URL ?? 'http://localhost:4173';
-const outDir = process.argv[2] ?? '/tmp/resqnet-shots';
+const base = process.env.HOPELINK_BASE_URL ?? 'http://localhost:4173';
+const outDir = process.argv[2] ?? '/tmp/hopelink-shots';
 const target = process.argv[3] ?? base;
 await mkdir(outDir, { recursive: true });
 

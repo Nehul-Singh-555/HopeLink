@@ -160,7 +160,7 @@ export async function requestJson(fetchImpl, url, options = {}) {
   const requestHeaders = {
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'ResQNet-Guardian/1.0',
+    'User-Agent': 'HopeLink-Guardian/1.0',
     ...headers,
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(payload != null ? { 'Content-Type': 'application/json' } : {}),

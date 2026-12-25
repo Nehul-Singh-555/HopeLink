@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer faint ring -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#0822C55E" />
+            <stroke android:width="1dp" android:color="#224ADE80" />
+        </shape>
+    </item>
+    <!-- Middle ring -->
+    <item
+        android:bottom="18dp"
+        android:left="18dp"
+        android:right="18dp"
+        android:top="18dp">
+        <shape android:shape="oval">
+            <solid android:color="#1222C55E" />
+            <stroke android:width="1.5dp" android:color="#444ADE80" />
+        </shape>
+    </item>
+    <!-- Inner glowing circle -->
+    <item
+        android:bottom="34dp"
+        android:left="34dp"
+        android:right="34dp"
+        android:top="34dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="56dp"
+                android:startColor="#444ADE80"
+                android:endColor="#1A14532D" />
+            <stroke android:width="2dp" android:color="@color/hopelink_green" />
+        </shape>
+    </item>
+</layer-list>

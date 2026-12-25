@@ -27,9 +27,9 @@ const GUIDE = [
 
 export function DemoPage() {
   usePageMeta({
-    title: 'Field lab — ResQNet mesh simulator',
+    title: 'Field lab — HopeLink mesh simulator',
     description:
-      'Cut relays, send an SOS and inspect every forwarding hop in a deterministic browser simulation of ResQNet’s store-and-forward mesh.',
+      'Cut relays, send an SOS and inspect every forwarding hop in a deterministic browser simulation of HopeLink’s store-and-forward mesh.',
     path: '/demo',
   });
 

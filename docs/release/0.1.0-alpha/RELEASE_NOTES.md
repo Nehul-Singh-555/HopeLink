@@ -1,8 +1,8 @@
-# ResQNet v0.1.0-alpha
+# HopeLink v0.1.0-alpha
 
 **Experimental Developer Preview**
 
-ResQNet is an experimental offline-first emergency communication platform
+HopeLink is an experimental offline-first emergency communication platform
 exploring decentralized messaging, multi-hop routing, store-and-forward
 delivery, and incident coordination.
 
@@ -29,7 +29,7 @@ delivery, and incident coordination.
 ### Peer identity
 
 Every device holds an Ed25519 key pair generated on first launch. Its stable
-identifier is `rqn1_` followed by a truncated SHA-256 fingerprint of the public
+identifier is `hpl1_` followed by a truncated SHA-256 fingerprint of the public
 key, so a device keeps the same identity across restarts and reinstalls of
 application state. Messages are signed end to end; a relay forwards an opaque
 envelope it has no means to read, and an intermediate device is never shown a
@@ -129,8 +129,8 @@ Prerequisites: **Java 21 or newer**, **Maven 3.9+**, **PostgreSQL 14+**, and
 No infrastructure required.
 
 ```sh
-java -cp resqnet-simulator-v0.1.0-alpha.jar \
-  dev.resqnet.mesh.simulator.demo.DemoScenario
+java -cp hopelink-simulator-v0.1.0-alpha.jar \
+  dev.hopelink.mesh.simulator.demo.DemoScenario
 ```
 
 A seven-stage demonstration. It prints a warning that it is a simulated radio,
@@ -139,34 +139,34 @@ runs each stage, and exits non-zero if any stage misbehaves.
 A single seeded simulation:
 
 ```sh
-java -jar resqnet-simulator-v0.1.0-alpha.jar \
+java -jar hopelink-simulator-v0.1.0-alpha.jar \
   --topology mesh --nodes 12 --messages 40 --seed 7 --rounds 60 --quiet
 ```
 
 ### 2. Start PostgreSQL
 
 ```sh
-createdb resqnet
-psql -c "CREATE USER resqnet WITH PASSWORD 'choose-a-real-password';"
-psql -c "GRANT ALL ON DATABASE resqnet TO resqnet;"
+createdb hopelink
+psql -c "CREATE USER hopelink WITH PASSWORD 'choose-a-real-password';"
+psql -c "GRANT ALL ON DATABASE hopelink TO hopelink;"
 ```
 
 ### 3. Launch the backend
 
-`RESQNET_JWT_SECRET` is mandatory: without it the backend **refuses to start**,
+`HOPELINK_JWT_SECRET` is mandatory: without it the backend **refuses to start**,
 because responder sessions would otherwise be signed with a publicly known key.
-`RESQNET_GATEWAY_TOKEN` is not needed to start, but without it every device sync
+`HOPELINK_GATEWAY_TOKEN` is not needed to start, but without it every device sync
 is refused with 401, so devices cannot report. Set both, and do not reuse the
 values shown.
 
 ```sh
-export RESQNET_DB_URL=jdbc:postgresql://localhost:5432/resqnet
-export RESQNET_DB_USER=resqnet
-export RESQNET_DB_PASSWORD='choose-a-real-password'
-export RESQNET_JWT_SECRET=$(openssl rand -base64 48)
-export RESQNET_GATEWAY_TOKEN=$(openssl rand -hex 24)
+export HOPELINK_DB_URL=jdbc:postgresql://localhost:5432/hopelink
+export HOPELINK_DB_USER=hopelink
+export HOPELINK_DB_PASSWORD='choose-a-real-password'
+export HOPELINK_JWT_SECRET=$(openssl rand -base64 48)
+export HOPELINK_GATEWAY_TOKEN=$(openssl rand -hex 24)
 
-java -jar resqnet-backend-v0.1.0-alpha.jar --spring.profiles.active=dev
+java -jar hopelink-backend-v0.1.0-alpha.jar --spring.profiles.active=dev
 ```
 
 The `dev` profile seeds two demonstration accounts and switches on the API
@@ -198,7 +198,7 @@ The dashboard uses same-origin relative URLs (`/api/v1/...` and
 the backend.
 
 ```sh
-unzip resqnet-web-v0.1.0-alpha.zip -d resqnet-web
+unzip hopelink-web-v0.1.0-alpha.zip -d hopelink-web
 ```
 
 ```nginx
@@ -206,7 +206,7 @@ server {
     listen 80;
     server_name localhost;
 
-    root /srv/resqnet-web;
+    root /srv/hopelink-web;
     index index.html;
     try_files $uri $uri/ /index.html;   # client-side routing
 
@@ -227,17 +227,17 @@ server {
 ```
 
 Serve this over HTTPS in any real deployment: the backend defaults
-`RESQNET_REQUIRE_HTTPS=true`.
+`HOPELINK_REQUIRE_HTTPS=true`.
 
 The WebSocket is authenticated through the subprotocol channel rather than a
 header, because a browser cannot set an `Authorization` header on a socket. The
-client negotiates `resqnet.v1` and carries the session token as a second
+client negotiates `hopelink.v1` and carries the session token as a second
 protocol token prefixed `bearer.`. A connection without it is closed during the
 handshake, before it can subscribe.
 
 ### 5. Open the command center
 
-Browse to `http://localhost/` and sign in as `responder` / `resqnet-dev`. The
+Browse to `http://localhost/` and sign in as `responder` / `hopelink-dev`. The
 dashboard then live-updates as incidents change.
 
 ### 6. Run the demonstration
@@ -250,8 +250,8 @@ responder triage. It prints its own warning that the radio is simulated, and
 exits non-zero if any stage misbehaves.
 
 ```sh
-java -cp resqnet-simulator-v0.1.0-alpha.jar \
-  dev.resqnet.mesh.simulator.demo.DemoScenario
+java -cp hopelink-simulator-v0.1.0-alpha.jar \
+  dev.hopelink.mesh.simulator.demo.DemoScenario
 ```
 
 ## Contributing

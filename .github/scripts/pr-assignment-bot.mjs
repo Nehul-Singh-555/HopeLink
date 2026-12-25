@@ -16,7 +16,7 @@ export const LABELS = Object.freeze({
 });
 
 const ACTIONS_BOT_LOGIN = 'github-actions[bot]';
-const SUPERSEDED_BODY = `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n🛡️ Assignment feedback is now included in the ResQNet Guardian summary above. This comment will not be updated again.`;
+const SUPERSEDED_BODY = `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n🛡️ Assignment feedback is now included in the HopeLink Guardian summary above. This comment will not be updated again.`;
 
 function isBot(user) {
   return user?.type === 'Bot' || /\[bot\]$/i.test(user?.login ?? '');
@@ -47,7 +47,7 @@ function policyResult({ pull, issues, exception, bypass }) {
   if (!issues.length) {
     return {
       state: 'missing', issues,
-      body: `${COMMENT_MARKER}\n👋 Thanks for opening this pull request, @${pull.user.login}!\n\nCould you link the issue this PR addresses using \`Closes #123\` or explain why an issue is not needed? A maintainer can add the \`${LABELS.exception}\` label for documentation or maintenance work.\n\nThis is an advisory reminder and does not block review.\n\n— ResQNet Contributor Bot`,
+      body: `${COMMENT_MARKER}\n👋 Thanks for opening this pull request, @${pull.user.login}!\n\nCould you link the issue this PR addresses using \`Closes #123\` or explain why an issue is not needed? A maintainer can add the \`${LABELS.exception}\` label for documentation or maintenance work.\n\nThis is an advisory reminder and does not block review.\n\n— HopeLink Contributor Bot`,
       labels: [LABELS.awaiting],
     };
   }
@@ -56,7 +56,7 @@ function policyResult({ pull, issues, exception, bypass }) {
   if (!missing.length) {
     return {
       state: 'ok', issues,
-      body: `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n✅ Assignment verified! Thanks @${pull.user.login}; you’re assigned to ${issues.map((item) => `issue #${item.number}`).join(', ')}. The assignment reminder is resolved. Your PR can continue through normal review.\n\n— ResQNet Contributor Bot`,
+      body: `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n✅ Assignment verified! Thanks @${pull.user.login}; you’re assigned to ${issues.map((item) => `issue #${item.number}`).join(', ')}. The assignment reminder is resolved. Your PR can continue through normal review.\n\n— HopeLink Contributor Bot`,
       labels: [LABELS.ok],
     };
   }
@@ -67,7 +67,7 @@ function policyResult({ pull, issues, exception, bypass }) {
   });
   return {
     state: assignedElsewhere.length && assignedElsewhere.length === missing.length ? 'coordination' : 'warning', issues,
-    body: `${COMMENT_MARKER}\n👋 Hey @${pull.user.login}! Thanks for contributing to ResQNet.\n\nI checked the issue references in this PR:\n${lines.join('\n')}\n\nThis is an advisory reminder and does not block review. Please coordinate with a maintainer if the assignment is incorrect.\n\n— ResQNet Contributor Bot`,
+    body: `${COMMENT_MARKER}\n👋 Hey @${pull.user.login}! Thanks for contributing to HopeLink.\n\nI checked the issue references in this PR:\n${lines.join('\n')}\n\nThis is an advisory reminder and does not block review. Please coordinate with a maintainer if the assignment is incorrect.\n\n— HopeLink Contributor Bot`,
     labels: [LABELS.awaiting],
   };
 }
@@ -165,7 +165,7 @@ async function reconcileComment(number, desiredBody, api, comments, { suppress =
   if (!desiredBody) {
     for (const comment of own) {
       if (!comment.body.includes(RESOLUTION_MARKER)) {
-        await api.updateComment(number, comment.id, `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n✅ This assignment reminder is no longer needed. The PR is covered by a maintainer-approved policy exception or bypass.\n\n— ResQNet Contributor Bot`);
+        await api.updateComment(number, comment.id, `${COMMENT_MARKER}\n${RESOLUTION_MARKER}\n✅ This assignment reminder is no longer needed. The PR is covered by a maintainer-approved policy exception or bypass.\n\n— HopeLink Contributor Bot`);
       }
     }
     return;
@@ -233,7 +233,7 @@ function githubApi(token, owner, repo) {
     updateComment: (_number, id, body) => client.updateIssueComment(_number, id, body),
     ensureLabel: (name) => client.ensureLabel(name, {
       color: name === LABELS.awaiting ? 'FBCA04' : '0E8A16',
-      description: 'Managed by ResQNet PR assignment validation',
+      description: 'Managed by HopeLink PR assignment validation',
     }),
     addLabel: (number, name) => client.addLabels(number, [name]),
     removeLabel: (number, name) => client.removeLabel(number, name),

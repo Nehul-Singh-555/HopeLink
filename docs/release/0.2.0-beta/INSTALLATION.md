@@ -1,4 +1,4 @@
-# Installation — ResQNet v0.2.0-beta
+# Installation — HopeLink v0.2.0-beta
 
 **Experimental pre-release.** This is the first release that includes a signed
 Android APK.
@@ -7,10 +7,10 @@ Android APK.
 
 | File | Purpose |
 |---|---|
-| `resqnet-v0.2.0-beta-release.apk` | **Android app, release build.** Package `dev.resqnet.android`. Min SDK 26. |
-| `resqnet-simulator-v0.2.0-beta.jar` | Self-contained simulator and demonstration. No external services. |
-| `resqnet-backend-v0.2.0-beta.jar` | Spring Boot coordination gateway. Requires PostgreSQL. |
-| `resqnet-web-v0.2.0-beta.zip` | Production static assets for the command centre. |
+| `hopelink-v0.2.0-beta-release.apk` | **Android app, release build.** Package `dev.hopelink.android`. Min SDK 26. |
+| `hopelink-simulator-v0.2.0-beta.jar` | Self-contained simulator and demonstration. No external services. |
+| `hopelink-backend-v0.2.0-beta.jar` | Spring Boot coordination gateway. Requires PostgreSQL. |
+| `hopelink-web-v0.2.0-beta.zip` | Production static assets for the command centre. |
 | `SHA256SUMS` | SHA-256 digest of every other file here. |
 | `ARTIFACTS.md` | Manifest of the files published with this release. |
 | `RELEASE_NOTES.md` | What this release contains and its limitations. |
@@ -46,7 +46,7 @@ thing tying the file you downloaded to the file that was uploaded.
 
 ### Install
 
-1. Download `resqnet-v0.2.0-beta-release.apk` from the releases page.
+1. Download `hopelink-v0.2.0-beta-release.apk` from the releases page.
 2. Verify it (above).
 3. When Android asks whether to install from this source, allow it **only** for
    a file you obtained from this repository's releases page. Android will warn
@@ -101,16 +101,16 @@ No configuration, no database, no network.
 
 ```sh
 # The seven-stage demonstration
-java -cp resqnet-simulator-v0.2.0-beta.jar \
-  dev.resqnet.mesh.simulator.demo.DemoScenario
+java -cp hopelink-simulator-v0.2.0-beta.jar \
+  dev.hopelink.mesh.simulator.demo.DemoScenario
 
 # A seeded mesh
-java -jar resqnet-simulator-v0.2.0-beta.jar \
+java -jar hopelink-simulator-v0.2.0-beta.jar \
   --topology mesh --nodes 12 --messages 40 --seed 7 --rounds 60
 
 # The benchmark sweep that produced docs/benchmarks/results.md
-java -cp resqnet-simulator-v0.2.0-beta.jar \
-  dev.resqnet.mesh.simulator.benchmark.BenchmarkSuite --seed 42
+java -cp hopelink-simulator-v0.2.0-beta.jar \
+  dev.hopelink.mesh.simulator.benchmark.BenchmarkSuite --seed 42
 ```
 
 `--seed` makes a run reproducible. The same seed and topology always produce the
@@ -119,8 +119,8 @@ same delivery, latency and duplicate counts.
 ### Publish a run into a running gateway
 
 ```sh
-RESQNET_GATEWAY_TOKEN=<your device token> \
-java -jar resqnet-simulator-v0.2.0-beta.jar \
+HOPELINK_GATEWAY_TOKEN=<your device token> \
+java -jar hopelink-simulator-v0.2.0-beta.jar \
   --topology mesh --nodes 14 --messages 50 --seed 11 --quiet \
   --gateway http://localhost:8080/api/v1/simulations
 ```
@@ -148,9 +148,9 @@ needed to *run* the published artifacts.
 ### Database
 
 ```sh
-createdb resqnet
-psql -c "CREATE USER resqnet WITH PASSWORD 'choose-a-real-password';"
-psql -c "GRANT ALL ON DATABASE resqnet TO resqnet;"
+createdb hopelink
+psql -c "CREATE USER hopelink WITH PASSWORD 'choose-a-real-password';"
+psql -c "GRANT ALL ON DATABASE hopelink TO hopelink;"
 ```
 
 Flyway creates the schema on first start. Hibernate is set to `validate`, so a
@@ -165,27 +165,27 @@ look like a working one.
 Every value has a default. The two security secrets have deliberately **no**
 default, and they fail in opposite directions:
 
-- **`RESQNET_JWT_SECRET` fails closed.** Without it the process refuses to start
+- **`HOPELINK_JWT_SECRET` fails closed.** Without it the process refuses to start
   (outside the `dev` profile), because responder sessions would otherwise be
   signed with a fixed, publicly known key.
-- **`RESQNET_GATEWAY_TOKEN` fails safe.** The process starts normally, but an
+- **`HOPELINK_GATEWAY_TOKEN` fails safe.** The process starts normally, but an
   unset token matches nothing, so every device sync is refused with 401.
 
 | Variable | Default | Notes |
 |---|---|---|
-| `RESQNET_DB_URL` | `jdbc:postgresql://localhost:5432/resqnet` | JDBC URL. |
-| `RESQNET_DB_USER` | `resqnet` | |
-| `RESQNET_DB_PASSWORD` | `resqnet` | **Change this.** A development convenience. |
-| `RESQNET_JWT_SECRET` | *(empty)* | **Required.** Startup *fails* without it, unless the `dev` profile is active. |
-| `RESQNET_GATEWAY_TOKEN` | *(empty)* | Not required to start. Without it **every** device sync is refused with 401. |
-| `RESQNET_TOKEN_TTL_MINUTES` | `720` | Responder session lifetime. |
-| `RESQNET_REQUIRE_HTTPS` | `true` | Set `false` only for local HTTP development. |
+| `HOPELINK_DB_URL` | `jdbc:postgresql://localhost:5432/hopelink` | JDBC URL. |
+| `HOPELINK_DB_USER` | `hopelink` | |
+| `HOPELINK_DB_PASSWORD` | `hopelink` | **Change this.** A development convenience. |
+| `HOPELINK_JWT_SECRET` | *(empty)* | **Required.** Startup *fails* without it, unless the `dev` profile is active. |
+| `HOPELINK_GATEWAY_TOKEN` | *(empty)* | Not required to start. Without it **every** device sync is refused with 401. |
+| `HOPELINK_TOKEN_TTL_MINUTES` | `720` | Responder session lifetime. |
+| `HOPELINK_REQUIRE_HTTPS` | `true` | Set `false` only for local HTTP development. |
 | `SERVER_PORT` | `8080` | |
 | `SPRING_PROFILES_ACTIVE` | *(none)* | `dev` enables the OpenAPI schema and Swagger UI. |
 
 ```sh
-export RESQNET_JWT_SECRET=$(openssl rand -base64 48)
-export RESQNET_GATEWAY_TOKEN=$(openssl rand -hex 24)
+export HOPELINK_JWT_SECRET=$(openssl rand -base64 48)
+export HOPELINK_GATEWAY_TOKEN=$(openssl rand -hex 24)
 ```
 
 Never commit either.
@@ -193,7 +193,7 @@ Never commit either.
 ### Start
 
 ```sh
-java -jar resqnet-backend-v0.2.0-beta.jar
+java -jar hopelink-backend-v0.2.0-beta.jar
 ```
 
 Verify:
@@ -216,13 +216,13 @@ no controller serves it yet.
 when the database is empty:
 
 ```sh
-java -jar resqnet-backend-v0.2.0-beta.jar --spring.profiles.active=dev
+java -jar hopelink-backend-v0.2.0-beta.jar --spring.profiles.active=dev
 ```
 
 | Username | Password | Role |
 |---|---|---|
-| `responder` | `resqnet-dev` | RESPONDER |
-| `admin` | `resqnet-dev` | ADMIN |
+| `responder` | `hopelink-dev` | RESPONDER |
+| `admin` | `hopelink-dev` | ADMIN |
 
 **Never deploy with this profile active.** The password is in the source, and the
 profile also publishes the OpenAPI schema and Swagger UI.
@@ -244,7 +244,7 @@ human, and nowhere else.
 ### Peer identity
 
 Every device holds an **EC P-256** key pair generated on first launch, and
-signs envelopes with `SHA256withECDSA`. Its stable identifier is `rqn1_`
+signs envelopes with `SHA256withECDSA`. Its stable identifier is `hpl1_`
 followed by a SHA-256 fingerprint of the public key, so a device keeps the same
 identity across restarts and reinstalls of application state.
 
@@ -267,7 +267,7 @@ are refused with `UNTRUSTED_ORIGIN` rather than silently dropped.
 ## Web command centre
 
 ```sh
-unzip resqnet-web-v0.2.0-beta.zip -d resqnet-web
+unzip hopelink-web-v0.2.0-beta.zip -d hopelink-web
 ```
 
 The build talks to `/api/v1/...` and `/ws/incidents` as **same-origin relative
@@ -282,7 +282,7 @@ server {
     listen 80;
     server_name localhost;
 
-    root /srv/resqnet-web;
+    root /srv/hopelink-web;
     index index.html;
     try_files $uri $uri/ /index.html;   # client-side routing
 
@@ -305,13 +305,13 @@ server {
 The `try_files` line matters: without it, deep links such as `/incidents/42`
 return 404 on refresh.
 
-Use HTTPS in any real deployment. `RESQNET_REQUIRE_HTTPS` defaults to `true`.
+Use HTTPS in any real deployment. `HOPELINK_REQUIRE_HTTPS` defaults to `true`.
 
 The WebSocket is authenticated through the subprotocol channel rather than a
 header, because a browser cannot set an `Authorization` header on a socket:
 
 ```
-Sec-WebSocket-Protocol: resqnet.v1, bearer.<jwt>
+Sec-WebSocket-Protocol: hopelink.v1, bearer.<jwt>
 ```
 
 A handshake without it completes and is then closed before the client can
@@ -322,8 +322,7 @@ subscribe to anything.
 ## Reproducing this build from source
 
 ```sh
-git clone https://github.com/Gautam-aman/ResQNet.git
-cd ResQNet
+# clone your repository and enter the directory
 scripts/build_release_artifacts.sh
 ```
 
@@ -333,14 +332,14 @@ repository:
 
 ```properties
 # ~/.gradle/gradle.properties — never the project file, never committed
-RESQNET_KEYSTORE_FILE=/absolute/path/to/resqnet-release.jks
-RESQNET_KEYSTORE_PASSWORD=...
-RESQNET_KEY_ALIAS=resqnet
-RESQNET_KEY_PASSWORD=...
+HOPELINK_KEYSTORE_FILE=/absolute/path/to/hopelink-release.jks
+HOPELINK_KEYSTORE_PASSWORD=...
+HOPELINK_KEY_ALIAS=hopelink
+HOPELINK_KEY_PASSWORD=...
 ```
 
 With any of the four missing, the script produces
-`resqnet-v0.2.0-beta-release-UNSIGNED.apk`, warns loudly, and records it as
+`hopelink-v0.2.0-beta-release-UNSIGNED.apk`, warns loudly, and records it as
 unsigned in the manifest. It does not fall back to the debug key, because a
 debug-signed APK is installable and looks exactly like a release until somebody
 tries to ship it.

@@ -4,17 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>dev.resqnet</groupId>
-  <artifactId>resqnet-parent</artifactId>
+  <groupId>dev.hopelink</groupId>
+  <artifactId>hopelink-parent</artifactId>
   <!-- Single version authority for the whole repository. Every module
        inherits it, and the Android app mirrors it in build.gradle, so the
        release tag and the shipped artifacts cannot drift apart. -->
   <version>0.2.0-beta</version>
   <packaging>pom</packaging>
 
-  <name>ResQNet Parent</name>
+  <name>HopeLink Parent</name>
   <description>
-    ResQNet - decentralized offline-first emergency communication network.
+    HopeLink - decentralized offline-first emergency communication network.
     Aggregator for the pure-Java mesh core, the deterministic mesh simulator and
     the Spring Boot coordination gateway.
   </description>
@@ -89,12 +89,12 @@
         <version>${tink.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.resqnet</groupId>
+        <groupId>dev.hopelink</groupId>
         <artifactId>mesh-core</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.resqnet</groupId>
+        <groupId>dev.hopelink</groupId>
         <artifactId>mesh-simulator</artifactId>
         <version>${project.version}</version>
       </dependency>

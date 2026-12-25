@@ -7,8 +7,8 @@
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 
-const base = process.env.RESQNET_BASE_URL ?? 'http://127.0.0.1:4173';
-const outDir = process.argv[2] ?? '/tmp/resqnet-lab-review';
+const base = process.env.HOPELINK_BASE_URL ?? 'http://127.0.0.1:4173';
+const outDir = process.argv[2] ?? '/tmp/hopelink-lab-review';
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({

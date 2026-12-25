@@ -55,7 +55,7 @@ export function ClosingSection() {
               size="large"
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="View ResQNet on GitHub"
+              aria-label="View HopeLink on GitHub"
             >
               <Github size={15} aria-hidden="true" />
               View on GitHub

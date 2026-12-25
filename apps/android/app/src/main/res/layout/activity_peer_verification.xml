@@ -11,14 +11,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_l"
         android:text="@string/nearby_verify_title"
-        android:textAppearance="@style/TextAppearance.ResQNet.Display" />
+        android:textAppearance="@style/TextAppearance.HopeLink.Display" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_m"
         android:text="@string/nearby_verify_body"
-        android:textAppearance="@style/TextAppearance.ResQNet.Body" />
+        android:textAppearance="@style/TextAppearance.HopeLink.Body" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nearby_compare_code"
-            android:textAppearance="@style/TextAppearance.ResQNet.Section" />
+            android:textAppearance="@style/TextAppearance.HopeLink.Section" />
 
         <TextView
             android:id="@+id/peerCodeLarge"

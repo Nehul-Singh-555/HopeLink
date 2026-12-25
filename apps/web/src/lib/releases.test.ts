@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { formatReleaseSize, parseLatestAndroidRelease } from './releases';
 
-const BASE = 'https://github.com/Gautam-aman/ResQNet/releases';
+const BASE = 'https://github.com/hopelink/hopelink/releases';
 
 function release(overrides: Record<string, unknown> = {}) {
   return {
@@ -14,8 +14,8 @@ function release(overrides: Record<string, unknown> = {}) {
     prerelease: true,
     assets: [
       {
-        name: 'resqnet-v0.2.0-beta-release.apk',
-        browser_download_url: `${BASE}/download/v0.2.0-beta/resqnet-v0.2.0-beta-release.apk`,
+        name: 'hopelink-v0.2.0-beta-release.apk',
+        browser_download_url: `${BASE}/download/v0.2.0-beta/hopelink-v0.2.0-beta-release.apk`,
         size: 8_600_000,
         digest: 'sha256:abc123',
       },
@@ -38,8 +38,8 @@ describe('release lookup', () => {
         html_url: `${BASE}/tag/v0.1.0-alpha`,
         assets: [
           {
-            name: 'resqnet-v0.1.0-alpha-release.apk',
-            browser_download_url: `${BASE}/download/v0.1.0-alpha/resqnet-v0.1.0-alpha-release.apk`,
+            name: 'hopelink-v0.1.0-alpha-release.apk',
+            browser_download_url: `${BASE}/download/v0.1.0-alpha/hopelink-v0.1.0-alpha-release.apk`,
             size: 7_000_000,
           },
         ],
@@ -61,8 +61,8 @@ describe('release lookup', () => {
           tag_name: 'v9.0.0',
           assets: [
             {
-              name: 'resqnet-v9.0.0-debug.apk',
-              browser_download_url: `${BASE}/download/v9.0.0/resqnet-v9.0.0-debug.apk`,
+              name: 'hopelink-v9.0.0-debug.apk',
+              browser_download_url: `${BASE}/download/v9.0.0/hopelink-v9.0.0-debug.apk`,
             },
           ],
         }),
@@ -76,7 +76,7 @@ describe('release lookup', () => {
         release({
           assets: [
             {
-              name: 'resqnet-v0.2.0-beta-release.apk',
+              name: 'hopelink-v0.2.0-beta-release.apk',
               browser_download_url: 'https://example.com/malware.apk',
             },
           ],

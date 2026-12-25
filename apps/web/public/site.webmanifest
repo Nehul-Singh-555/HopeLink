@@ -1,6 +1,6 @@
 {
-  "name": "ResQNet",
-  "short_name": "ResQNet",
+  "name": "HopeLink",
+  "short_name": "HopeLink",
   "description": "Local-first emergency messaging research prototype",
   "start_url": "/",
   "display": "standalone",

@@ -236,7 +236,7 @@ describe('validateReport', () => {
   it('rejects a file that is not a report, with an actionable message', () => {
     const notAnObject = validateReport('hello');
     expect(notAnObject.ok).toBe(false);
-    if (!notAnObject.ok) expect(notAnObject.error).toMatch(/not a ResQNet simulation report/i);
+    if (!notAnObject.ok) expect(notAnObject.error).toMatch(/not a HopeLink simulation report/i);
 
     const noSimulation = validateReport({ events: [] });
     expect(noSimulation.ok).toBe(false);

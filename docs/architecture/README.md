@@ -1,6 +1,6 @@
-# ResQNet System Architecture
+# HopeLink System Architecture
 
-This document describes how ResQNet is put together and, more importantly, *why*.
+This document describes how HopeLink is put together and, more importantly, *why*.
 Every design decision below is a trade-off that was made against a specific
 alternative, and the reasoning is recorded so a future maintainer can tell the
 difference between a considered choice and an accident.
@@ -17,7 +17,7 @@ other are holding the phones.
 
 What is missing is the layer that makes those radios useful to each other.
 
-ResQNet is that layer.
+HopeLink is that layer.
 
 ## 2. Constraints that drive every decision
 
@@ -36,7 +36,7 @@ ResQNet is that layer.
 graph TB
     subgraph handset["Android handset"]
         direction TB
-        UI["Native Java UI<br/>XML + Material"]
+        UI["Native Java UI<br/>XML + Material 3 (HopeLink dark theme)"]
         SVC["MeshService<br/>foreground lifecycle"]
         ADAPTER["NearbyTransport<br/>Google Nearby Connections"]
         ROUTER["MeshRouter<br/>controlled flooding"]
@@ -226,7 +226,7 @@ into a dead network; it must not stop a node using a link that just appeared.
 
 `WorkManager` gives a best-effort window, not a guarantee. Doze, App Standby,
 battery optimisation and OEM task killers can all terminate or defer work without
-notice. ResQNet therefore:
+notice. HopeLink therefore:
 
 - runs a foreground service with a persistent notification while the mesh is
   active, so the system treats it as user-visible;
@@ -243,10 +243,10 @@ the device reboots, moves between radios, or when the OS decides it has. Using
 it as an identity would mean that the same person is a different person
 tomorrow.
 
-ResQNet device ids are therefore:
+HopeLink device ids are therefore:
 
 ```
-deviceId = "rqn1_" + hex( SHA-256( X.509( publicKey ) ) )
+deviceId = "hpl1_" + hex( SHA-256( X.509( publicKey ) ) )
 ```
 
 Keys are ECDSA P-256, generated in the Android Keystore where available. The

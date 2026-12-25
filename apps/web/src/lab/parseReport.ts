@@ -362,7 +362,7 @@ export function validateReport(input: unknown, source = 'imported report'): Pars
   if (!isObject(input)) {
     return {
       ok: false,
-      error: 'This file is not a ResQNet simulation report: the top level is not a JSON object.',
+      error: 'This file is not a HopeLink simulation report: the top level is not a JSON object.',
     };
   }
 
@@ -372,14 +372,14 @@ export function validateReport(input: unknown, source = 'imported report'): Pars
     return {
       ok: false,
       error:
-        'This file is not a ResQNet simulation report: it has no "simulation" object describing the scenario.',
+        'This file is not a HopeLink simulation report: it has no "simulation" object describing the scenario.',
     };
   }
   if (!Array.isArray(input.events)) {
     return {
       ok: false,
       error:
-        'This file is not a ResQNet simulation report: it has no "events" array to replay.',
+        'This file is not a HopeLink simulation report: it has no "events" array to replay.',
     };
   }
   if (input.events.length > MAX_EVENTS) {

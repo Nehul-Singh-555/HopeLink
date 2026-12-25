@@ -42,7 +42,7 @@ export function StorySection() {
               index="01"
               eyebrow="Why this exists"
               title="The network is not a tower. It is the people around you."
-              body="In a blackout or a dead zone, the first infrastructure we reach for is often the first to fail. ResQNet starts from a different assumption: the phones already in the crowd can carry a message farther than any one of them can alone."
+              body="In a blackout or a dead zone, the first infrastructure we reach for is often the first to fail. HopeLink starts from a different assumption: the phones already in the crowd can carry a message farther than any one of them can alone."
             />
             <Reveal delay={0.1} className="mt-10 flex items-start gap-3 border-t border-white/[0.08] pt-5">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-network" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function StorySection() {
           <Reveal className="relative">
             <p className="eyebrow">The design line</p>
             <blockquote className="display-balance mt-6 max-w-4xl font-display text-[2.4rem] leading-[1.02] tracking-[-0.02em] text-ink-primary sm:text-[3.6rem] lg:text-[4.2rem]">
-              “A radio handoff is not a delivery. ResQNet keeps those states
+              “A radio handoff is not a delivery. HopeLink keeps those states
               separate.”
             </blockquote>
             <p className="mt-7 max-w-2xl text-[13px] leading-relaxed text-ink-secondary sm:text-[14px]">

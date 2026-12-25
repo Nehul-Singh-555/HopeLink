@@ -52,20 +52,20 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: resqnet_test
-          POSTGRES_USER: resqnet
-          POSTGRES_PASSWORD: resqnet
+          POSTGRES_DB: hopelink_test
+          POSTGRES_USER: hopelink
+          POSTGRES_PASSWORD: hopelink
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U resqnet -d resqnet_test"
+          --health-cmd "pg_isready -U hopelink -d hopelink_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
     env:
-      TEST_PG_URL: jdbc:postgresql://localhost:5432/resqnet_test
-      TEST_PG_USER: resqnet
-      TEST_PG_PASSWORD: resqnet
+      TEST_PG_URL: jdbc:postgresql://localhost:5432/hopelink_test
+      TEST_PG_USER: hopelink
+      TEST_PG_PASSWORD: hopelink
     steps:
       - uses: actions/checkout@v4
 
@@ -80,7 +80,7 @@ jobs:
         # error rather than as an infrastructure problem.
         run: |
           for attempt in $(seq 1 30); do
-            if pg_isready -h localhost -U resqnet -d resqnet_test; then
+            if pg_isready -h localhost -U hopelink -d hopelink_test; then
               echo "postgres is up"
               exit 0
             fi
@@ -115,13 +115,13 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: resqnet
-          POSTGRES_USER: resqnet
-          POSTGRES_PASSWORD: resqnet
+          POSTGRES_DB: hopelink
+          POSTGRES_USER: hopelink
+          POSTGRES_PASSWORD: hopelink
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U resqnet -d resqnet"
+          --health-cmd "pg_isready -U hopelink -d hopelink"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
@@ -143,11 +143,11 @@ jobs:
       # and a separate thing to break.
       - name: Start the gateway on PostgreSQL and check it is healthy
         env:
-          RESQNET_DB_URL: jdbc:postgresql://localhost:5432/resqnet
-          RESQNET_DB_USER: resqnet
-          RESQNET_DB_PASSWORD: resqnet
-          RESQNET_JWT_SECRET: ci-secret-that-is-long-enough-to-pass-the-check
-          RESQNET_GATEWAY_TOKEN: ci-gateway-token
+          HOPELINK_DB_URL: jdbc:postgresql://localhost:5432/hopelink
+          HOPELINK_DB_USER: hopelink
+          HOPELINK_DB_PASSWORD: hopelink
+          HOPELINK_JWT_SECRET: ci-secret-that-is-long-enough-to-pass-the-check
+          HOPELINK_GATEWAY_TOKEN: ci-gateway-token
           SERVER_PORT: '8080'
           # The seeded admin/responder accounts only exist under the dev
           # profile. That is deliberate: they carry a well-known password and
@@ -207,11 +207,11 @@ jobs:
 
       - name: Exercise a full incident through the running service
         env:
-          RESQNET_DB_URL: jdbc:postgresql://localhost:5432/resqnet
-          RESQNET_DB_USER: resqnet
-          RESQNET_DB_PASSWORD: resqnet
-          RESQNET_JWT_SECRET: ci-secret-that-is-long-enough-to-pass-the-check
-          RESQNET_GATEWAY_TOKEN: ci-gateway-token
+          HOPELINK_DB_URL: jdbc:postgresql://localhost:5432/hopelink
+          HOPELINK_DB_USER: hopelink
+          HOPELINK_DB_PASSWORD: hopelink
+          HOPELINK_JWT_SECRET: ci-secret-that-is-long-enough-to-pass-the-check
+          HOPELINK_GATEWAY_TOKEN: ci-gateway-token
         run: |
           set -euo pipefail
 
@@ -224,7 +224,7 @@ jobs:
           for attempt in $(seq 1 30); do
             token=$(curl -fsS -X POST http://localhost:8080/api/v1/auth/login \
               -H 'Content-Type: application/json' \
-              -d '{"username":"admin","password":"resqnet-dev"}' \
+              -d '{"username":"admin","password":"hopelink-dev"}' \
               | python3 -c 'import sys,json;print(json.load(sys.stdin).get("token",""))' \
               2>/dev/null || true)
             if [ -n "$token" ]; then
@@ -242,7 +242,7 @@ jobs:
           curl -fsS -X POST http://localhost:8080/api/v1/gateway/sync \
             -H 'Content-Type: application/json' \
             -H 'Authorization: Bearer ci-gateway-token' \
-            -d '{"source":"ci","deviceId":"rqn1_ci_1","records":[{"messageId":"ci-m1","state":"ACKNOWLEDGED","priority":"SOS","type":"EMERGENCY_REPORT","category":"medical","advisoryConfidence":0.9,"origin":"rqn1_ci_origin","destination":"command","createdAt":1760000000000,"expiresAt":1760000900000,"attempts":1,"detail":"ci smoke"}]}' \
+            -d '{"source":"ci","deviceId":"hpl1_ci_1","records":[{"messageId":"ci-m1","state":"ACKNOWLEDGED","priority":"SOS","type":"EMERGENCY_REPORT","category":"medical","advisoryConfidence":0.9,"origin":"hpl1_ci_origin","destination":"command","createdAt":1760000000000,"expiresAt":1760000900000,"attempts":1,"detail":"ci smoke"}]}' \
             | python3 -c 'import sys,json;d=json.load(sys.stdin);assert d["createdIncidents"]==1, d;print("gateway sync created one incident")'
 
           curl -fsS -H "Authorization: Bearer $token" \

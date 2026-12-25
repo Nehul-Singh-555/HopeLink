@@ -46,7 +46,7 @@ export function CommandHeader({
       <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3.5 sm:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="text-sm font-semibold tracking-tight text-ink-primary">
-            ResQNet
+            HopeLink
           </span>
           <span className="text-xs text-ink-tertiary">Command centre</span>
         </div>

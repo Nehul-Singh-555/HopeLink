@@ -15,11 +15,11 @@ if (siteUrl) {
   const tags = [
     `<link rel="canonical" href="${siteUrl}/" />`,
     `<meta property="og:url" content="${siteUrl}/" />`,
-    `<meta property="og:image" content="${siteUrl}/og-resqnet.png" />`,
+    `<meta property="og:image" content="${siteUrl}/og-hopelink.png" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="ResQNet — local-first emergency messaging" />',
-    `<meta name="twitter:image" content="${siteUrl}/og-resqnet.png" />`,
+    '<meta property="og:image:alt" content="HopeLink — local-first emergency messaging" />',
+    `<meta name="twitter:image" content="${siteUrl}/og-hopelink.png" />`,
   ].join('\n    ');
   await writeFile(
     resolve(dist, 'index.html'),

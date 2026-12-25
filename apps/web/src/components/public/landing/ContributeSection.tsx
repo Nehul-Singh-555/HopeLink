@@ -55,7 +55,7 @@ export function ContributeSection() {
               index="06"
               eyebrow="Open-source community"
               title="Bring evidence, not certainty."
-              body="ResQNet is safety-adjacent software. Correctness, reproducibility and honest evidence matter more than speed."
+              body="HopeLink is safety-adjacent software. Correctness, reproducibility and honest evidence matter more than speed."
             />
 
             <div className="mt-10 flex flex-wrap gap-2">

@@ -1,12 +1,12 @@
 # Mesh Replay Lab
 
-A public page at **`/lab`** for replaying a report written by the ResQNet Java
+A public page at **`/lab`** for replaying a report written by the HopeLink Java
 mesh simulator. It is a reading tool: it shows what a real deterministic run
 recorded, at the resolution the run recorded it, and refuses to fill in numbers
 the run did not measure.
 
 > **SIMULATED — NOT REAL RADIO TELEMETRY.** Every topology, event, handoff and
-> metric in the Lab comes from a synthetic radio driven by the ResQNet
+> metric in the Lab comes from a synthetic radio driven by the HopeLink
 > `MeshRouter`. Nothing on the page is a measurement of a physical radio, an
 > Android handset or a field deployment. The banner is present on every
 > simulation view and in the exported comparison.
@@ -121,7 +121,7 @@ mvn -q -pl packages/mesh-simulator exec:java \
 Runs are deterministic: the same command produces the same routing decisions
 and the same event stream. Node key pairs are regenerated per run and are
 deliberately treated as volatile. See
-[SimulationReport#volatileJsonFields()](../../packages/mesh-simulator/src/main/java/dev/resqnet/mesh/simulator/SimulationReport.java)
+[SimulationReport#volatileJsonFields()](../../packages/mesh-simulator/src/main/java/dev/hopelink/mesh/simulator/SimulationReport.java)
 and the audit for the exact contract.
 
 ### Report fields the Lab relies on
@@ -232,7 +232,7 @@ scenario commands, comparison) and `src/pages/LabPage.test.tsx` (page, import
 errors, compare, public route). `scripts/verify-lab.mjs` exercises the public
 build in Chromium at 1440, 390 and 320 pixels, loads the bundled Java report,
 steps and seeks the replay, compares two bundled reports, checks overflow and
-browser errors, and writes full-page screenshots to `/tmp/resqnet-lab-review`.
+browser errors, and writes full-page screenshots to `/tmp/hopelink-lab-review`.
 
 ---
 

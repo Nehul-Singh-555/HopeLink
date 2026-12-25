@@ -1,4 +1,4 @@
-# ResQNet Guardian
+# HopeLink Guardian
 
 Guardian is the repository's readiness and contribution-policy reporter. It
 turns pull-request state into one deterministic readiness state, keeps one
@@ -176,9 +176,8 @@ superseded, not deleted. The summary carries a compact, base64-encoded state
 record so reruns do not need a database.
 
 If `GUARDIAN_NOTIFY=true`, Guardian posts one notification comment when a
-contributor PR first becomes ready for maintainer review. The default recipient
-is `@Gautam-aman`; set `GUARDIAN_MAINTAINERS` to a comma-separated list to
-override it. Notification is deduplicated per ready head commit, so reruns and
+contributor PR first becomes ready for maintainer review. Set
+`GUARDIAN_MAINTAINERS` to a comma-separated list of maintainer logins. Notification is deduplicated per ready head commit, so reruns and
 later approvals on the same head do not repeat it. The notification explicitly
 says when no human approval exists yet and never describes readiness as merge
 eligibility.
@@ -243,7 +242,7 @@ advisory Guardian check a required check without a separate maintainer decision.
 | `GUARDIAN_AI_REVIEW_LOGIN` | `coderabbitai[bot]` | Login used to recognise AI reviews. |
 | `GUARDIAN_STALE_DAYS` | `30` | Inactivity window for `STALE`. |
 | `GUARDIAN_NO_CHECKS_GRACE_MINUTES` | `15` | How long missing checks remain `CHECKS_RUNNING`. |
-| `GUARDIAN_MAINTAINERS` | `Gautam-aman` | Comma-separated logins mentioned in ready notifications. |
+| `GUARDIAN_MAINTAINERS` | *(unset)* | Comma-separated logins mentioned in ready notifications. |
 | `GUARDIAN_BOT_LOGIN` | `github-actions[bot]` | Login that owns the summary comment. |
 | `GUARDIAN_MAX_PULLS` | `25` | Maximum PRs evaluated by a schedule or manual run. |
 | `GUARDIAN_MERGEABLE_RETRY_MS` | `800` | One retry when GitHub has not calculated mergeability yet. |

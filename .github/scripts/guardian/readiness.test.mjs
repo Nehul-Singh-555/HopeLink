@@ -237,7 +237,7 @@ test('dismissed check failures stop blocking, but only for the current head', ()
   assert.equal(current.dismissedFindings.length, 1);
 
   const newHead = evaluate({
-    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/ResQNet' } } }),
+    pull: makePull({ head: { sha: 'b'.repeat(40), repo: { full_name: 'alice/HopeLink' } } }),
     checks: checks({ status: 'failed', findings: [finding('checks.failed.test')] }),
     dismissals: dismissal,
   });

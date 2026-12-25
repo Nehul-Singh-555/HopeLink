@@ -29,7 +29,7 @@
 import type { IncidentDetail, IncidentSummary } from './api';
 
 /** Subprotocol the server negotiates. */
-export const PROTOCOL = 'resqnet.v1';
+export const PROTOCOL = 'hopelink.v1';
 
 /** Prefix for the credential subprotocol. */
 const CREDENTIAL_PREFIX = 'bearer.';

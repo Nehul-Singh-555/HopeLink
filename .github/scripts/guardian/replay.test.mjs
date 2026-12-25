@@ -47,7 +47,7 @@ test('replay: assignment-to-ready lifecycle keeps one summary and one notificati
 
     assert.equal(result.failed, 0, step.name);
     assert.equal(result.results[0].state, step.expected, step.name);
-    const summaries = api.state.comments.filter((comment) => comment.body.startsWith('<!-- resqnet-guardian-summary -->'));
+    const summaries = api.state.comments.filter((comment) => comment.body.startsWith('<!-- hopelink-guardian-summary -->'));
     assert.equal(summaries.length, 1, `${step.name}: exactly one summary`);
 
     const headSha = api.state.pull.head.sha;
@@ -55,7 +55,7 @@ test('replay: assignment-to-ready lifecycle keeps one summary and one notificati
       expectedNotifications += 1;
       notifiedHead = headSha;
     }
-    const notifications = api.state.comments.filter((comment) => comment.body.startsWith('<!-- resqnet-guardian-notification:'));
+    const notifications = api.state.comments.filter((comment) => comment.body.startsWith('<!-- hopelink-guardian-notification:'));
     assert.equal(notifications.length, expectedNotifications, `${step.name}: notification count`);
   }
 });

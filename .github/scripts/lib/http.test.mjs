@@ -17,7 +17,7 @@ test('classifies the PR #58/#60/#61 permission shape without leaking the token',
   const error = classifyHttpError({
     status: 403,
     method: 'POST',
-    path: '/repos/Gautam-aman/ResQNet/issues/58/comments',
+    path: '/repos/hopelink/hopelink/issues/58/comments',
     headers: new Headers({
       'x-github-request-id': 'req-123',
       'x-accepted-github-permissions': 'issues=write; pull_requests=write',
@@ -40,7 +40,7 @@ test('a 403 diagnostic reports accepted permissions as alternatives, not proof o
   const error = classifyHttpError({
     status: 403,
     method: 'POST',
-    path: '/repos/Gautam-aman/ResQNet/issues/60/labels',
+    path: '/repos/hopelink/hopelink/issues/60/labels',
     headers: new Headers({
       'x-github-request-id': 'req-403',
       'x-accepted-github-permissions': 'issues=write; pull_requests=write',

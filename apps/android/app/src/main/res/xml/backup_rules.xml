@@ -3,6 +3,6 @@
      and distress text, and the device identity is a key that must never leave
      the keystore of the device it belongs to. -->
 <full-backup-content>
-    <exclude domain="database" path="resqnet.db" />
+    <exclude domain="database" path="hopelink.db" />
     <exclude domain="sharedpref" path="." />
 </full-backup-content>

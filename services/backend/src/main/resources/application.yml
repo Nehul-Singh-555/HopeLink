@@ -8,14 +8,14 @@ server:
 
 spring:
   application:
-    name: resqnet-gateway
+    name: hopelink-gateway
   datasource:
-    url: ${RESQNET_DB_URL:jdbc:postgresql://localhost:5432/resqnet}
-    username: ${RESQNET_DB_USER:resqnet}
-    password: ${RESQNET_DB_PASSWORD:resqnet}
+    url: ${HOPELINK_DB_URL:jdbc:postgresql://localhost:5432/hopelink}
+    username: ${HOPELINK_DB_USER:hopelink}
+    password: ${HOPELINK_DB_PASSWORD:hopelink}
     hikari:
       maximum-pool-size: 10
-      pool-name: resqnet-pool
+      pool-name: hopelink-pool
   jpa:
     hibernate:
       # Flyway owns the schema. Hibernate validates rather than mutates, so a
@@ -33,16 +33,16 @@ spring:
   jackson:
     default-property-inclusion: non_null
 
-resqnet:
+hopelink:
   security:
     # Fail-closed: the application refuses to start without a signing secret
     # unless it is explicitly run in a development profile.
-    jwt-secret: ${RESQNET_JWT_SECRET:}
-    token-ttl-minutes: ${RESQNET_TOKEN_TTL_MINUTES:720}
-    require-https: ${RESQNET_REQUIRE_HTTPS:true}
+    jwt-secret: ${HOPELINK_JWT_SECRET:}
+    token-ttl-minutes: ${HOPELINK_TOKEN_TTL_MINUTES:720}
+    require-https: ${HOPELINK_REQUIRE_HTTPS:true}
     # Shared token a gateway device presents when it synchronises. Distinct
     # from any responder credential: a device may report, never act.
-    gateway-token: ${RESQNET_GATEWAY_TOKEN:}
+    gateway-token: ${HOPELINK_GATEWAY_TOKEN:}
   gateway:
     # Gateways are issued their own token. The backend decides what a token may
     # do; a device never claims a role for itself.
@@ -61,7 +61,7 @@ management:
 logging:
   level:
     root: INFO
-    dev.resqnet.backend: INFO
+    dev.hopelink.backend: INFO
     org.springframework.security: WARN
   pattern:
     # Structured, machine-parseable, and free of secrets.
